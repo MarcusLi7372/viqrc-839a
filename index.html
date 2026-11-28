@@ -357,6 +357,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .dbub svg{width:16px;height:16px}.dbub:hover{transform:translateY(-2px)}
 .dbub[hidden]{display:none}
 @media(min-width:900px){.dbub{bottom:auto;top:calc(128px + env(safe-area-inset-top))}}
+.wx{margin-top:18px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:20px;border-radius:18px;background:var(--card,#141414);border:1px solid rgba(255,255,255,.08)}
+.wx img{width:200px;max-width:100%;border-radius:12px;background:#fff;flex:none}
+.wx h3{margin:0 0 6px;display:flex;align-items:center;gap:8px}.wx h3 i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#07c160}
+.wx p{margin:4px 0;opacity:.85;max-width:46ch}.wx .note{font-size:.85em;opacity:.65}
+.wx>div{min-width:0;flex:1 1 240px}
 .spfab{position:fixed;z-index:61;right:max(16px,env(safe-area-inset-right));bottom:calc(136px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:7px;padding:10px 16px 10px 13px;border-radius:999px;background:var(--red);color:#fff;font:800 italic 13px "Tomorrow",var(--hf);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 10px 26px -8px rgba(225,6,0,.7),0 2px 6px rgba(0,0,0,.3);transition:transform .2s}
 .spfab svg{width:16px;height:16px}.spfab:hover{transform:translateY(-2px)}
 @media(min-width:900px){.spfab{bottom:auto;top:calc(76px + env(safe-area-inset-top))}}
@@ -599,6 +604,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="sec-h"><div><div class="kicker">Support Team 839A</div><h2>Donate</h2></div></div>
   <div class="dn-note"><b>A donation is a gift.</b> It goes straight into the robot and our travel, but it doesn't come with sponsor benefits like logo placement or shout-outs. Want those? <a href="#sponsors">Become a sponsor</a>.</div>
   <div class="sp-hero dn"><div><h3>Every dollar goes into the robot and the road.</h3><p>We're four students from Markham heading into a season of Signature Events and the VEX World Championship. Parts, practice field elements, registration and travel add up fast. A donation of any size helps us compete at the top level.</p><div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="donateBtn" style="background:#fff;color:var(--red)" href="#" target="_blank" rel="noopener">Donate on GoFundMe</a></div></div></div>
+<div class="wx"><img src="assets/wechat-pay.png" alt="WeChat Pay QR code for donating to Team 839A" loading="lazy" width="200" height="218"><div><h3><i></i>Donate with WeChat Pay</h3><p>Prefer WeChat? Open WeChat, tap <b>Scan</b> and point it at this code.</p><p>On your phone? Long-press the code to save it, then in WeChat tap <b>Scan</b> and pick it from your photos.</p><p class="note">WeChat Pay donations don't come with a GoFundMe receipt.</p></div></div>
 <details class="rcpt"><summary data-i="rc_h">Donated? How to get your receipt</summary>
    <ol>
     <li>GoFundMe emails you a confirmation receipt right after you donate.</li>

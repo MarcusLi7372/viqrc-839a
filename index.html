@@ -1041,7 +1041,7 @@ document.getElementById('tmX').onclick=close;m.addEventListener('click',e=>{if(e
 document.getElementById('tmGo').addEventListener('click',()=>{const t=T[cur];setTimeout(()=>{const ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value.trim())ta.value=`Hi 839A, we're interested in the ${t.n} sponsor level (${t.a}). `;},60);close()});
 document.getElementById('tmC').onclick=e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText('ctr.839A@gmail.com'):Promise.reject()).then(()=>{b.textContent='Copied!'}).catch(()=>{b.textContent='ctr.839A@gmail.com'});setTimeout(()=>b.textContent='Copy our email',2200)};
 })();</script>
-<style>.vcount{display:flex;justify-content:center;margin:22px auto 6px;flex-basis:100%}.vcount[hidden]{display:none}
+<style>.vcount{display:flex;align-items:flex-start;align-self:flex-start;margin:0}.vcount[hidden]{display:none}
 .vc-card{display:inline-flex;align-items:center;gap:14px;padding:12px 20px 12px 14px;border-radius:16px;background:var(--card,#141414);border:1px solid rgba(128,128,128,.25);box-shadow:0 10px 30px -18px rgba(225,6,0,.6);position:relative;overflow:hidden}
 .vc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red,#E10600)}
 .vc-live{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(225,6,0,.12);color:var(--red,#E10600);font:800 italic 11px "Tomorrow",sans-serif;text-transform:uppercase;letter-spacing:.1em}

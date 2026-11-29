@@ -720,7 +720,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <button type="button" class="tnav" id="tnext" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
 </nav>
 <footer><div class="wrap"><img src="assets/logo/sticker.webp" alt="839A team sticker" loading="lazy" style="width:min(260px,70vw);height:auto;flex-basis:100%;max-width:260px"><div>© 2026 839A Caution Tape Alpha · Caution Tape Robotics</div><div data-i="foot">Built by the team.</div>
-<div class="vcount" id="viewCount" hidden aria-live="polite"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="viewNum">0</b> views</span></div></div></footer>
+<div class="vcount" id="viewCount" hidden aria-live="polite"><div class="vc-card"><span class="vc-live"><i></i>Live</span><b id="viewNum">0</b><span class="vc-lbl">site visits<small>and counting</small></span></div></div></div></footer>
 
 <script src="assets/i18n.js"></script>
 <script src="assets/data/team.js"></script>
@@ -1041,7 +1041,15 @@ document.getElementById('tmX').onclick=close;m.addEventListener('click',e=>{if(e
 document.getElementById('tmGo').addEventListener('click',()=>{const t=T[cur];setTimeout(()=>{const ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value.trim())ta.value=`Hi 839A, we're interested in the ${t.n} sponsor level (${t.a}). `;},60);close()});
 document.getElementById('tmC').onclick=e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText('ctr.839A@gmail.com'):Promise.reject()).then(()=>{b.textContent='Copied!'}).catch(()=>{b.textContent='ctr.839A@gmail.com'});setTimeout(()=>b.textContent='Copy our email',2200)};
 })();</script>
-<style>.vcount{display:flex;justify-content:center;margin:26px auto 8px}.vcount span{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid currentColor;font-size:13px;font-weight:700;letter-spacing:.02em;opacity:.75}.vcount svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}.vcount[hidden]{display:none}</style>
+<style>.vcount{display:flex;justify-content:center;margin:22px auto 6px;flex-basis:100%}.vcount[hidden]{display:none}
+.vc-card{display:inline-flex;align-items:center;gap:14px;padding:12px 20px 12px 14px;border-radius:16px;background:var(--card,#141414);border:1px solid rgba(128,128,128,.25);box-shadow:0 10px 30px -18px rgba(225,6,0,.6);position:relative;overflow:hidden}
+.vc-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red,#E10600)}
+.vc-live{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;background:rgba(225,6,0,.12);color:var(--red,#E10600);font:800 italic 11px "Tomorrow",sans-serif;text-transform:uppercase;letter-spacing:.1em}
+.vc-live i{width:7px;height:7px;border-radius:50%;background:var(--red,#E10600);box-shadow:0 0 0 0 rgba(225,6,0,.6);animation:vcp 1.8s ease-out infinite}
+@keyframes vcp{0%{box-shadow:0 0 0 0 rgba(225,6,0,.55)}70%{box-shadow:0 0 0 9px rgba(225,6,0,0)}100%{box-shadow:0 0 0 0 rgba(225,6,0,0)}}
+#viewNum{color:var(--fg);font:900 italic 34px/1 "Tomorrow",sans-serif;letter-spacing:.02em;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums}
+.vc-lbl{color:var(--fg);display:grid;font:800 italic 13px/1.15 "Tomorrow",sans-serif;text-transform:uppercase;letter-spacing:.06em}.vc-lbl small{font:500 11px/1.2 inherit;font-style:normal;text-transform:none;letter-spacing:0;opacity:.6}
+@media (prefers-reduced-motion:reduce){.vc-live i{animation:none}}</style>
 <script>(function(){var S="839a",U="https://exeupgnbqonkvcvseqmg.supabase.co/rest/v1/",H={apikey:"sb_publishable_rluAQ_DgrbSN16phZasCuQ_gTMgxbmR","Content-Type":"application/json"},seen=false;try{seen=sessionStorage.getItem("vc_"+S)}catch(e){}
 var p=seen?fetch(U+"site_views?select=views&site=eq."+S,{headers:H}).then(function(r){return r.json()}).then(function(j){return j&&j[0]&&j[0].views}):fetch(U+"rpc/bump_view",{method:"POST",headers:H,body:JSON.stringify({p_site:S})}).then(function(r){return r.json()}).then(function(v){try{sessionStorage.setItem("vc_"+S,"1")}catch(e){}return v});
 p.then(function(v){v=Number(v);if(!v)return;var box=document.getElementById("viewCount"),el=document.getElementById("viewNum");if(!box)return;box.hidden=false;var t0=performance.now(),d=1200,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;

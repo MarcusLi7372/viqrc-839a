@@ -283,6 +283,24 @@ section[data-view]:not(.hero):not(#reveal){padding-top:104px}
 @media(max-width:760px){.sp-hero{grid-template-columns:1fr}}
 .sp-hero h3{font-size:clamp(28px,4vw,46px)}.sp-hero p{margin:12px 0 0;opacity:.9}
 .sp-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp-stats div{background:rgba(0,0,0,.25);border-radius:14px;padding:14px}.sp-stats b{display:block;font:800 italic 34px/1 var(--hf)}.sp-stats span{font-size:12px;opacity:.85}
+.tier{cursor:pointer}.tier:focus-visible{outline:3px solid var(--tc);outline-offset:3px}
+.tier::after{content:"See details \2192";display:block;margin-top:12px;font:800 italic 12px "Tomorrow",var(--hf);text-transform:uppercase;letter-spacing:.06em;color:var(--tc)}
+.t-hint{margin:10px 0 0;font-size:13px;opacity:.65}
+.tm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.tm.on{opacity:1}.tm[hidden]{display:none}
+.tm-box{position:relative;width:min(620px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--bg2,#111);border:1px solid var(--line,rgba(128,128,128,.3));border-top:6px solid var(--tc);border-radius:20px;padding:28px;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.9,.2,1.15)}
+.tm.on .tm-box{transform:none}
+.tm-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line,rgba(128,128,128,.3));background:transparent;color:inherit;font-size:22px;cursor:pointer}
+.tm-k{font:800 italic 13px "Tomorrow",var(--hf);text-transform:uppercase;letter-spacing:.08em;color:var(--tc)}
+.tm-box h3{margin:4px 0 2px;font-size:30px}.tm-amt{font:800 34px "Tomorrow",var(--hf);color:var(--tc)}
+.tm-box p{line-height:1.55;opacity:.9}
+.tm-box h4{margin:20px 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.tm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tm-list li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:15px;line-height:1.45}
+.tm-list li::before{content:"";width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--tc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12'/%3E%3C/svg%3E");}
+.tm-list li.new{font-weight:600}.tm-list li small{display:block;font-weight:400;opacity:.65;font-size:12px}
+.tm-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.tm-cta .btn-go{background:var(--red);color:#fff;border-color:var(--red)}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
 .tier{position:relative;padding:20px 20px 18px;border-radius:16px;background:var(--card,#141414);border:1px solid rgba(128,128,128,.25);border-top:4px solid var(--tc,#888);min-width:0;transition:transform .25s,box-shadow .25s}
 .tier:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--tc,#000)}
@@ -609,12 +627,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
   <h3 style="font-size:22px;margin:30px 0 14px">Sponsor levels</h3>
   <div class="tiers">
-   <div class="tier t-title"><div class="t-hd"><span class="t-nm">Title sponsor</span><span class="t-tag">One spot</span><b class="t-amt">$5,000</b></div><p class="t-plus">Everything in Gold, plus:</p><ul><li>Your logo on the gifts and souvenirs we hand out to other teams at every event, including VEX IQ Worlds</li><li>The biggest logo on our team clothes, pit display and website</li><li>"839A, presented by [your company]" in our posts all season</li></ul></div>
-   <div class="tier t-gold"><div class="t-hd"><span class="t-nm">Gold</span><b class="t-amt">$2,500</b></div><p class="t-plus">Everything in Silver, plus:</p><ul><li>A bigger logo on our team clothes and website</li><li>A team visit to show you the robot</li></ul></div>
-   <div class="tier t-silver"><div class="t-hd"><span class="t-nm">Silver</span><b class="t-amt">$1,000</b></div><p class="t-plus">Everything in Bronze, plus:</p><ul><li>Your logo on our team clothes and pit display at every event, including VEX IQ Worlds</li></ul></div>
-   <div class="tier t-bronze"><div class="t-hd"><span class="t-nm">Bronze</span><b class="t-amt">$500</b></div><ul><li>Your logo on our website and in the engineering notebook judges read</li><li>A shout-out in our event posts</li><li>Our season-end report</li></ul></div>
-   <div class="tier t-sup"><div class="t-hd"><span class="t-nm">Supporter</span><b class="t-amt">$250</b></div><ul><li>Your name on our website's sponsor list</li><li>A thank-you post on our social media</li><li>Our season-end report</li></ul></div>
+   <div class="tier t-title" data-tier="title" tabindex="0" role="button" aria-haspopup="dialog"><div class="t-hd"><span class="t-nm">Title sponsor</span><span class="t-tag">One spot</span><b class="t-amt">$5,000</b></div><p class="t-plus">Everything in Gold, plus:</p><ul><li>Your logo on the gifts and souvenirs we hand out to other teams at every event, including VEX IQ Worlds</li><li>The biggest logo on our team clothes, pit display and website</li><li>"839A, presented by [your company]" in our posts all season</li></ul></div>
+   <div class="tier t-gold" data-tier="gold" tabindex="0" role="button" aria-haspopup="dialog"><div class="t-hd"><span class="t-nm">Gold</span><b class="t-amt">$2,500</b></div><p class="t-plus">Everything in Silver, plus:</p><ul><li>A bigger logo on our team clothes and website</li><li>A team visit to show you the robot</li></ul></div>
+   <div class="tier t-silver" data-tier="silver" tabindex="0" role="button" aria-haspopup="dialog"><div class="t-hd"><span class="t-nm">Silver</span><b class="t-amt">$1,000</b></div><p class="t-plus">Everything in Bronze, plus:</p><ul><li>Your logo on our team clothes and pit display at every event, including VEX IQ Worlds</li></ul></div>
+   <div class="tier t-bronze" data-tier="bronze" tabindex="0" role="button" aria-haspopup="dialog"><div class="t-hd"><span class="t-nm">Bronze</span><b class="t-amt">$500</b></div><ul><li>Your logo on our website and in the engineering notebook judges read</li><li>A shout-out in our event posts</li><li>Our season-end report</li></ul></div>
+   <div class="tier t-sup" data-tier="sup" tabindex="0" role="button" aria-haspopup="dialog"><div class="t-hd"><span class="t-nm">Supporter</span><b class="t-amt">$250</b></div><ul><li>Your name on our website's sponsor list</li><li>A thank-you post on our social media</li><li>Our season-end report</li></ul></div>
   </div>
+  <p class="t-hint">Tap a level to see everything it includes.</p>
   <div class="t-notes"><div><b>Gifts count too.</b> Flights, hotel stays, robot parts, laptops or team clothes count toward a level at their value. For example, $1,000 in flights makes you a Silver sponsor.</div><div><b>No logos on the robot.</b> Sponsor logos go on our team clothes, pit display, website and engineering notebook, and for the Title sponsor, our souvenirs.</div></div>
   <h3 style="font-size:22px;margin:30px 0 14px">Where it goes</h3>
   <div class="funds"><div><b>Parts</b><span>Motors, structure, sensors</span></div><div><b>Field</b><span>Practice field elements</span></div><div><b>Events</b><span>Registration fees</span></div><div><b>Travel</b><span>Signature Events &amp; Worlds</span></div></div>
@@ -679,6 +698,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  </div>
 </section>
 <a class="dbub" id="dbub" href="#donate" aria-label="Donate"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21l-1.4-1.3C5.4 15 2 11.9 2 8.1 2 5 4.4 2.6 7.5 2.6c1.7 0 3.4.8 4.5 2.1 1.1-1.3 2.8-2.1 4.5-2.1C19.6 2.6 22 5 22 8.1c0 3.8-3.4 6.9-8.6 11.6z"/></svg><span>Donate</span></a>
+<div class="tm" id="tm" hidden role="dialog" aria-modal="true" aria-labelledby="tmH"><div class="tm-box" id="tmBox"><button class="tm-x" id="tmX" aria-label="Close">&times;</button><div class="tm-k" id="tmK"></div><h3 id="tmH"></h3><div class="tm-amt" id="tmA"></div><p id="tmP"></p><h4>What you get</h4><ul class="tm-list" id="tmL"></ul><h4>How it works</h4><ul class="tm-list" id="tmW"></ul><div class="tm-cta"><a class="btn btn-go" id="tmGo" href="#contact" data-topic="Sponsorship">Sponsor us</a><button class="btn" id="tmC" type="button">Copy our email</button></div></div></div>
 <a class="spfab" id="spfab" href="#sponsors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>Sponsor us</span></a>
 <nav class="tabs" id="tabs" aria-label="Sections">
  <button type="button" class="tnav" id="tprev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -990,5 +1010,29 @@ addEventListener('hashchange',()=>{vbar.classList.remove('go');void vbar.offsetW
   const l=h[h.length-1];$i('trendNote').textContent=`Canada Middle School robot skills rank, updated automatically from events.vex.com. Latest: #${l.canada} in Canada, #${l.ontario} in Ontario, #${l.world} in the world.`+(h.length<2?' Tracking started '+h[0].date+'; the line grows as our ranking changes.':'')}).catch(()=>{});
 })();
 </script>
+<script>(function(){const T={
+sup:{n:'Supporter',a:'$250',c:'#7D7D7D',p:'A simple way to back the team and get a public thank-you.',own:['Your name on our website\'s sponsor list','A thank-you post on our social media','Our season-end report with results and photos'],from:null},
+bronze:{n:'Bronze',a:'$500',c:'#B86E36',p:'Get your brand in front of judges, teams and families following our season.',own:['Your logo and a link on our website','Your logo in the engineering notebook judges read at every event','A shout-out in our event posts','Our season-end report with results and photos'],from:null},
+silver:{n:'Silver',a:'$1,000',c:'#8E99A6',p:'Travel with us. Your logo is on our team clothes and pit at every event, all the way to Worlds.',own:['Your logo on our team clothes at every event, including VEX IQ Worlds','Your logo on our pit display at every event'],from:'bronze'},
+gold:{n:'Gold',a:'$2,500',c:'#C9971C',p:'Bigger visibility plus time with the team and the robot.',own:['A bigger logo on our team clothes and website','A team visit to show you the robot and how it works'],from:'silver'},
+title:{n:'Title sponsor',a:'$5,000',c:'#E10600',p:'Only one company gets this. Your name is part of the team for the whole season.',own:['Your logo on the gifts and souvenirs we hand out to other teams at every event, including VEX IQ Worlds','The biggest logo on our team clothes, pit display and website','"839A, presented by [your company]" in our posts all season'],from:'gold'}};
+const HOW={sup:['Send us a message and we\'ll reply within a few days','We thank you publicly and add your name to our site','You get our season-end report after VEX IQ Worlds'],
+bronze:['Send us your logo once you say yes','It goes on our website and into our engineering notebook right away','You get our season-end report after VEX IQ Worlds'],
+silver:['Send us your logo once you say yes','We print it on our team clothes before our next event','You get our season-end report after VEX IQ Worlds'],
+gold:['Send us your logo once you say yes','We print it on our team clothes before our next event','We plan a team visit at a time that works for you','You get our season-end report after VEX IQ Worlds'],
+title:['Send us your logo once you say yes','We print it on our team clothes and make souvenirs with your logo','We plan a team visit and start "presented by" posts','You get our season-end report after VEX IQ Worlds']};
+const NM={bronze:'Bronze',silver:'Silver',gold:'Gold'};
+const m=document.getElementById('tm'),box=document.getElementById('tmBox');let last=null,cur='';
+function all(k){const t=T[k];const out=t.own.map(x=>({x,n:true}));let f=t.from;while(f){T[f].own.forEach(x=>out.push({x,n:false,s:NM[f]}));f=T[f].from}return out}
+function li(el,items){el.innerHTML='';items.forEach(i=>{const l=document.createElement('li');if(i.n)l.className='new';const sp=document.createElement('span');sp.textContent=i.x;if(i.s){const s=document.createElement('small');s.textContent='Included from '+i.s;sp.appendChild(s)}l.appendChild(sp);el.appendChild(l)})}
+function open(k,src){const t=T[k];cur=k;last=src;box.style.setProperty('--tc',t.c);document.getElementById('tmK').textContent=k==='title'?'One spot only':'Sponsor level';document.getElementById('tmH').textContent=t.n;document.getElementById('tmA').textContent=t.a;document.getElementById('tmP').textContent=t.p;
+ li(document.getElementById('tmL'),all(k));li(document.getElementById('tmW'),HOW[k].map(x=>({x})));document.getElementById('tmGo').textContent='Sponsor us at '+t.n;
+ m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'));document.getElementById('tmX').focus()}
+function close(){m.classList.remove('on');setTimeout(()=>{m.hidden=true;if(last)last.focus()},250)}
+document.querySelectorAll('[data-tier]').forEach(c=>{c.addEventListener('click',()=>open(c.dataset.tier,c));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c.dataset.tier,c)}})});
+document.getElementById('tmX').onclick=close;m.addEventListener('click',e=>{if(e.target===m)close()});addEventListener('keydown',e=>{if(!m.hidden&&e.key==='Escape')close()});
+document.getElementById('tmGo').addEventListener('click',()=>{const t=T[cur];setTimeout(()=>{const ta=document.querySelector('textarea[name="message"]');if(ta&&!ta.value.trim())ta.value=`Hi 839A, we're interested in the ${t.n} sponsor level (${t.a}). `;},60);close()});
+document.getElementById('tmC').onclick=e=>{const b=e.currentTarget;(navigator.clipboard?navigator.clipboard.writeText('ctr.839A@gmail.com'):Promise.reject()).then(()=>{b.textContent='Copied!'}).catch(()=>{b.textContent='ctr.839A@gmail.com'});setTimeout(()=>b.textContent='Copy our email',2200)};
+})();</script>
 </body>
 </html>

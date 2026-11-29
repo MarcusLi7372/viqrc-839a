@@ -1,6 +1,6 @@
 {
- "raised": 805,
- "goal": 2000,
+ "raised": 805.0,
+ "goal": 2000.0,
  "donations": 13,
  "currency": "CAD",
  "extra": 0,

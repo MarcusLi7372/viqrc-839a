@@ -392,6 +392,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .dbub svg{width:16px;height:16px}.dbub:hover{transform:translateY(-2px)}
 .dbub[hidden]{display:none}
 @media(min-width:900px){.dbub{bottom:auto;top:calc(128px + env(safe-area-inset-top))}}
+.dg{position:relative;margin:4px 0 20px;padding:22px 20px 18px;border-radius:22px;background:radial-gradient(120% 90% at 50% 100%,rgba(225,6,0,.16),transparent 60%),var(--card);border:1px solid var(--line);overflow:hidden;text-align:center}
+.dg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(225,6,0,.06) 0 10px,transparent 10px 20px);mask:linear-gradient(transparent 70%,#000);-webkit-mask:linear-gradient(transparent 70%,#000);pointer-events:none}
+.dg-arc{position:relative;width:min(440px,100%);margin:0 auto}
+.dg-arc svg{width:100%;height:auto;display:block;overflow:visible}
+.dg-track{fill:none;stroke:var(--line);stroke-width:18;stroke-linecap:round}
+.dg-bar{fill:none;stroke-width:18;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray 1.8s cubic-bezier(.2,.8,.2,1)}
+.dg-tip{fill:#fff;stroke:#E10600;stroke-width:4;filter:drop-shadow(0 0 8px rgba(225,6,0,.9));transition:cx 1.8s cubic-bezier(.2,.8,.2,1),cy 1.8s cubic-bezier(.2,.8,.2,1)}
+.dg-tip.pulse{animation:dgp 1.6s ease-in-out infinite}@keyframes dgp{50%{r:9}}
+.dg-ticks line{stroke:var(--muted);stroke-width:2;opacity:.5}.dg-ticks text{fill:var(--muted);font:700 italic 10px "Tomorrow",var(--hf)}
+.dg-mid{position:absolute;left:0;right:0;bottom:4%;display:grid;justify-items:center;gap:2px}
+.dg-k{font:800 italic 11px "Tomorrow",var(--hf);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+#dgAmt{font:900 italic clamp(40px,9vw,64px)/1 "Tomorrow",var(--hf);color:var(--fg);letter-spacing:.01em;font-variant-numeric:tabular-nums;text-shadow:0 4px 24px rgba(225,6,0,.35)}
+.dg-of{font-size:14px;color:var(--muted)}.dg-of strong{color:var(--fg)}
+.dg-row{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px auto 0;max-width:520px}
+.dg-row div{padding:10px 6px;border-radius:14px;background:rgba(128,128,128,.08);border:1px solid var(--line);display:grid;gap:2px}
+.dg-row b{font:900 italic 22px "Tomorrow",var(--hf);color:var(--fg)}.dg-row span{font-size:12px;color:var(--muted)}
+.dg-up{position:relative;margin:12px 0 0;font-size:12px;color:var(--muted)}
+.dg.done .dg-k::after{content:" \00B7 Goal reached!"}
+@media (prefers-reduced-motion:reduce){.dg-bar,.dg-tip{transition:none}.dg-tip.pulse{animation:none}}
 .wx{margin-top:18px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;padding:20px;border-radius:18px;background:var(--card,#141414);border:1px solid rgba(255,255,255,.08)}
 .wx img{width:200px;max-width:100%;border-radius:12px;background:#fff;flex:none}
 .wx h3{margin:0 0 6px;display:flex;align-items:center;gap:8px}.wx h3 i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#07c160}
@@ -650,7 +669,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section id="donate" data-view="donate">
  <div class="wrap">
   <div class="sec-h"><div><div class="kicker">Support Team 839A</div><h2>Donate</h2></div></div>
-  <div class="dn-note"><b>A donation is a gift.</b> It goes straight into the robot and our travel, but it doesn't come with sponsor benefits like logo placement or shout-outs. Want those? <a href="#sponsors">Become a sponsor</a>.</div>
+  <div class="dg" id="dgauge" aria-live="polite">
+    <div class="dg-arc"><svg viewBox="0 0 300 172" role="img" aria-labelledby="dgT"><title id="dgT">Donation progress</title>
+     <defs><linearGradient id="dgG" x1="0" x2="1"><stop offset="0" stop-color="#7a0300"/><stop offset=".55" stop-color="#E10600"/><stop offset="1" stop-color="#ff5a3c"/></linearGradient>
+     <filter id="dgF" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+     <path class="dg-track" d="M24 150 A126 126 0 0 1 276 150" pathLength="100"/>
+     <g class="dg-ticks" id="dgTicks"></g>
+     <path class="dg-bar" id="dgBar" d="M24 150 A126 126 0 0 1 276 150" pathLength="100" stroke="url(#dgG)" filter="url(#dgF)"/>
+     <circle class="dg-tip" id="dgTip" r="7" cx="24" cy="150"/>
+    </svg>
+    <div class="dg-mid"><span class="dg-k">Raised so far</span><b id="dgAmt">$0</b><span class="dg-of">of <strong id="dgGoal">$2,000</strong> goal</span></div></div>
+    <div class="dg-row"><div><b id="dgPct">0%</b><span>of our goal</span></div><div><b id="dgCnt">0</b><span>donations</span></div><div><b id="dgLeft">$0</b><span>to go</span></div></div>
+    <p class="dg-up" id="dgUp">Updates automatically from our GoFundMe.</p>
+   </div>
+   <div class="dn-note"><b>A donation is a gift.</b> It goes straight into the robot and our travel, but it doesn't come with sponsor benefits like logo placement or shout-outs. Want those? <a href="#sponsors">Become a sponsor</a>.</div>
   <div class="sp-hero dn"><div><h3>Every dollar goes into the robot and the road.</h3><p>We're four students from Markham heading into a season of Signature Events and the VEX World Championship. Parts, practice field elements, registration and travel add up fast. A donation of any size helps us compete at the top level.</p><div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" id="donateBtn" style="background:#fff;color:var(--red)" href="#" target="_blank" rel="noopener">Donate on GoFundMe</a></div></div></div>
 <div class="wx"><img src="assets/wechat-pay.png" alt="WeChat Pay QR code for donating to Team 839A" loading="lazy" width="200" height="218"><div><h3><i></i>Donate with WeChat Pay</h3><p>Prefer WeChat? Open WeChat, tap <b>Scan</b> and point it at this code.</p><p>On your phone? Long-press the code to save it, then in WeChat tap <b>Scan</b> and pick it from your photos.</p><p class="note">WeChat Pay donations don't come with a GoFundMe receipt.</p></div></div>
 <details class="rcpt"><summary data-i="rc_h">Donated? How to get your receipt</summary>
@@ -1054,5 +1086,19 @@ document.getElementById('tmC').onclick=e=>{const b=e.currentTarget;(navigator.cl
 var p=seen?fetch(U+"site_views?select=views&site=eq."+S,{headers:H}).then(function(r){return r.json()}).then(function(j){return j&&j[0]&&j[0].views}):fetch(U+"rpc/bump_view",{method:"POST",headers:H,body:JSON.stringify({p_site:S})}).then(function(r){return r.json()}).then(function(v){try{sessionStorage.setItem("vc_"+S,"1")}catch(e){}return v});
 p.then(function(v){v=Number(v);if(!v)return;var box=document.getElementById("viewCount"),el=document.getElementById("viewNum");if(!box)return;box.hidden=false;var t0=performance.now(),d=1200,rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function f(n){var k=rm?1:Math.min(1,(n-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}).catch(function(){})})();</script>
+<script>(function(){const box=document.getElementById('dgauge');if(!box)return;const R=126,CX=150,CY=150,ns='http://www.w3.org/2000/svg';
+const pt=f=>{const a=Math.PI*(1-f);return [CX+R*Math.cos(a),CY-R*Math.sin(a)]};
+const tk=document.getElementById('dgTicks');[0,.25,.5,.75,1].forEach(f=>{const a=Math.PI*(1-f),x1=CX+(R-20)*Math.cos(a),y1=CY-(R-20)*Math.sin(a),x2=CX+(R-30)*Math.cos(a),y2=CY-(R-30)*Math.sin(a);const l=document.createElementNS(ns,'line');l.setAttribute('x1',x1);l.setAttribute('y1',y1);l.setAttribute('x2',x2);l.setAttribute('y2',y2);tk.appendChild(l)});
+const money=(v,c)=>new Intl.NumberFormat('en-CA',{style:'currency',currency:c||'CAD',maximumFractionDigits:0}).format(v).replace('CA','');
+let data=null,shown=false;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw(){if(!data||shown)return;shown=true;const raised=(+data.raised||0)+(+data.extra||0),goal=+data.goal||1,f=Math.min(1,raised/goal),c=data.currency;
+ document.getElementById('dgGoal').textContent=money(goal,c);document.getElementById('dgCnt').textContent=data.donations||0;document.getElementById('dgLeft').textContent=money(Math.max(0,goal-raised),c);box.classList.toggle('done',raised>=goal);
+ const bar=document.getElementById('dgBar'),tip=document.getElementById('dgTip');requestAnimationFrame(()=>{bar.style.strokeDasharray=(f*100)+' 100';const [x,y]=pt(f);tip.setAttribute('cx',x);tip.setAttribute('cy',y);setTimeout(()=>tip.classList.add('pulse'),1800)});
+ const t0=performance.now(),D=rm?0:1800,amt=document.getElementById('dgAmt'),pc=document.getElementById('dgPct');
+ (function k(n){const p=D?Math.min(1,(n-t0)/D):1,e=1-Math.pow(1-p,3);amt.textContent=money(raised*e,c);pc.textContent=Math.round(f*100*e)+'%';if(p<1)requestAnimationFrame(k)})(t0);
+ if(data.updated){const d=new Date(data.updated);if(!isNaN(d))document.getElementById('dgUp').textContent='Updates automatically from our GoFundMe. Last change '+d.toLocaleDateString('en-CA',{month:'short',day:'numeric'})+'.'}}
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){draw();if(shown)io.disconnect()}},{threshold:.35});io.observe(box);
+fetch('assets/data/donations.json?'+Math.floor(Date.now()/6e5)).then(r=>r.json()).then(j=>{data=j;const r=box.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&box.offsetParent)draw()}).catch(()=>{box.hidden=true});
+})();</script>
 </body>
 </html>

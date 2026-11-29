@@ -802,7 +802,7 @@ function spin3d(d,r){const box=d.querySelector('.rd-box .spin');if(!box)return;i
   const up=()=>{dr=false;idle=performance.now()};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
   const tile=(n,al,op)=>{ctx.globalCompositeOperation=op;ctx.globalAlpha=al;ctx.drawImage(sp,(n%C)*fw,Math.floor(n/C)*fh,fw,fh,0,0,fw,fh)};
   (function t(now){if(!document.body.contains(ready?cv:im))return;const dt=Math.min(50,now-last);last=now;
-   if(!dr){vel*=0.85;f+=vel*dt/16;if(now-idle>250&&Math.abs(vel)<.2)f+=dt/180}
+   if(!dr){vel*=0.85;f+=vel*dt/16;if(now-idle>250&&Math.abs(vel)<.2)f+=dt/(r.seq==='e'?320:180)}
    if(ready){const ff=((f%N)+N)%N,i0=Math.floor(ff),i1=(i0+1)%N,a=ff-i0;ctx.clearRect(0,0,fw,fh);tile(i0,a>0.01?1-a:1,'source-over');if(a>0.01)tile(i1,a,'lighter');ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1}
    requestAnimationFrame(t)})(last);return}
  const img=box.querySelector('img');let a=0,v=0.35,drag=false,x0=0,last=performance.now();

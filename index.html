@@ -283,6 +283,20 @@ section[data-view]:not(.hero):not(#reveal){padding-top:104px}
 @media(max-width:760px){.sp-hero{grid-template-columns:1fr}}
 .sp-hero h3{font-size:clamp(28px,4vw,46px)}.sp-hero p{margin:12px 0 0;opacity:.9}
 .sp-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sp-stats div{background:rgba(0,0,0,.25);border-radius:14px;padding:14px}.sp-stats b{display:block;font:800 italic 34px/1 var(--hf)}.sp-stats span{font-size:12px;opacity:.85}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.tier{position:relative;padding:20px 20px 18px;border-radius:16px;background:var(--card,#141414);border:1px solid rgba(128,128,128,.25);border-top:4px solid var(--tc,#888);min-width:0;transition:transform .25s,box-shadow .25s}
+.tier:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px var(--tc,#000)}
+.t-hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 10px;margin-bottom:10px}
+.t-nm{font:800 italic 18px "Tomorrow",var(--hf);text-transform:uppercase;letter-spacing:.04em;color:var(--tc)}
+.t-tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:var(--red);color:#fff}
+.t-amt{margin-left:auto;font:800 24px "Tomorrow",var(--hf)}
+.t-plus{margin:0 0 6px;font-size:13px;opacity:.7}
+.tier ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.45}
+.t-title{--tc:var(--red);grid-column:1/-1;background:linear-gradient(135deg,rgba(225,6,0,.16),rgba(225,6,0,.03)),var(--card,#141414);border-color:rgba(225,6,0,.45)}
+.t-title .t-amt{font-size:30px;color:var(--red)}
+.t-gold{--tc:#C9971C}.t-silver{--tc:#8E99A6}.t-bronze{--tc:#B86E36}.t-sup{--tc:#7D7D7D}
+.t-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:14px}
+.t-notes div{padding:14px 16px;border-radius:12px;border:1px dashed rgba(128,128,128,.4);font-size:14px;line-height:1.5}
 .ben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:24px}
 .ben div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}.ben svg{width:28px;height:28px;color:var(--red);margin-bottom:10px}.ben h4{margin:0 0 4px;font:800 italic 17px var(--hf);text-transform:uppercase}.ben p{margin:0;color:var(--muted);font-size:14px}
 .rcpt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:0 0 8px}.rcpt summary{cursor:pointer;font:800 italic 15px var(--hf);text-transform:uppercase;letter-spacing:.04em}.rcpt ol{margin:12px 0 4px;padding-left:20px;color:var(--muted)}.rcpt li{margin:6px 0}.rcpt b{color:var(--fg)}
@@ -588,17 +602,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div class="sp-stats"><div class="sp-top"><b>#1</b><span><strong>First team in Canada to qualify for Worlds 2027</strong>VEX IQ Middle School · Level Up season</span></div><div><b>5</b><span>Worlds appearances between our members*</span></div><div><b>200+</b><span>Community volunteer hours</span></div><div><b>5</b><span>Awards this season</span></div><div><b>4</b><span>Students</span></div></div></div>
   <h3 style="font-size:22px;margin:30px 0 14px">What you get</h3>
   <div class="ben">
-   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><h4>Logo at every event</h4><p>On our robot and pit display, including Signature Events and Worlds.</p></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><h4>Logo at every event</h4><p>On our team clothes and pit display, including Signature Events and Worlds.</p></div>
    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><h4>Site &amp; notebook credit</h4><p>Your logo and link here and in the engineering notebook judges read.</p></div>
    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8z"/></svg><h4>Event coverage</h4><p>Shout-outs in our event and social media posts all season.</p></div>
    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><h4>Season-end report</h4><p>Our results and community outreach, summed up for you.</p></div>
   </div>
+  <h3 style="font-size:22px;margin:30px 0 14px">Sponsor levels</h3>
+  <div class="tiers">
+   <div class="tier t-title"><div class="t-hd"><span class="t-nm">Title sponsor</span><span class="t-tag">One spot</span><b class="t-amt">$5,000</b></div><p class="t-plus">Everything in Gold, plus:</p><ul><li>Your logo on the gifts and souvenirs we hand out to other teams at every event, including VEX IQ Worlds</li><li>The biggest logo on our team clothes, pit display and website</li><li>"839A, presented by [your company]" in our posts all season</li></ul></div>
+   <div class="tier t-gold"><div class="t-hd"><span class="t-nm">Gold</span><b class="t-amt">$2,500</b></div><p class="t-plus">Everything in Silver, plus:</p><ul><li>A bigger logo on our team clothes and website</li><li>A team visit to show you the robot</li></ul></div>
+   <div class="tier t-silver"><div class="t-hd"><span class="t-nm">Silver</span><b class="t-amt">$1,000</b></div><p class="t-plus">Everything in Bronze, plus:</p><ul><li>Your logo on our team clothes and pit display at every event, including VEX IQ Worlds</li></ul></div>
+   <div class="tier t-bronze"><div class="t-hd"><span class="t-nm">Bronze</span><b class="t-amt">$500</b></div><ul><li>Your logo on our website and in the engineering notebook judges read</li><li>A shout-out in our event posts</li><li>Our season-end report</li></ul></div>
+   <div class="tier t-sup"><div class="t-hd"><span class="t-nm">Supporter</span><b class="t-amt">$250</b></div><ul><li>Your name on our website's sponsor list</li><li>A thank-you post on our social media</li><li>Our season-end report</li></ul></div>
+  </div>
+  <div class="t-notes"><div><b>Gifts count too.</b> Flights, hotel stays, robot parts, laptops or team clothes count toward a level at their value. For example, $1,000 in flights makes you a Silver sponsor.</div><div><b>No logos on the robot.</b> Sponsor logos go on our team clothes, pit display, website and engineering notebook, and for the Title sponsor, our souvenirs.</div></div>
   <h3 style="font-size:22px;margin:30px 0 14px">Where it goes</h3>
   <div class="funds"><div><b>Parts</b><span>Motors, structure, sensors</span></div><div><b>Field</b><span>Practice field elements</span></div><div><b>Events</b><span>Registration fees</span></div><div><b>Travel</b><span>Signature Events &amp; Worlds</span></div></div>
   <h3 style="font-size:22px;margin:30px 0 14px">Our sponsors</h3>
   <div class="logos"><div>Your logo here</div><div>Your logo here</div><div>Your logo here</div></div>
   <div class="mail"><div style="flex:1;min-width:220px"><div class="kicker">Get in touch</div><code id="em">ctr.839A@gmail.com</code></div><button class="btn" id="cp" data-i="ct_copy">Copy email</button><a class="btn" href="#contact" data-topic="Sponsorship">Contact us</a></div>
-  <p class="note">Tier details on request. No minimum commitment. *All Worlds appearances were with members' prior teams.</p>
+  <p class="note">Want a custom package? Just ask. *All Worlds appearances were with members' prior teams.</p>
  </div>
 </section>
 <section id="donate" data-view="donate">

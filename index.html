@@ -268,7 +268,7 @@ section[data-view]:not(.hero):not(#reveal){padding-top:104px}
 .mem{cursor:pointer;transition:transform .25s,border-color .25s}.mem:hover{transform:translateY(-4px);border-color:var(--red)}
 .mem .more{margin-top:12px;font:700 italic 12px var(--hf);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 #md{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px;animation:fin .25s}
-.md-txt{max-height:70svh;overflow:auto;padding-right:6px}
+.md-txt{max-height:70svh;overflow:auto;overscroll-behavior:contain;padding-right:6px}
 .md-box{position:relative;width:min(1000px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;padding:28px}
 @media(max-width:760px){.md-box{grid-template-columns:1fr;padding:18px}}
 .md-fs{display:inline-flex;gap:6px;margin:0 0 14px}.md-fs button{min-width:44px;height:36px;border-radius:18px;border:1px solid var(--line);background:transparent;color:var(--fg);font:700 14px inherit;cursor:pointer}.md-fs button.on{background:var(--red);border-color:var(--red);color:#fff}
@@ -290,10 +290,10 @@ section[data-view]:not(.hero):not(#reveal){padding-top:104px}
 .tier{cursor:pointer}.tier:focus-visible{outline:3px solid var(--tc);outline-offset:3px}
 .tier::after{content:"See details \2192";display:block;margin-top:12px;font:800 italic 12px "Tomorrow",var(--hf);text-transform:uppercase;letter-spacing:.06em;color:var(--tc)}
 .t-hint{margin:10px 0 0;font-size:13px;opacity:.65}
-.tm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
-.tm.on{opacity:1}.tm[hidden]{display:none}
+#tm.tm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+#tm.tm.on{opacity:1}#tm.tm[hidden]{display:none}
 .tm-box{position:relative;width:min(620px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--bg2,#111);border:1px solid var(--line,rgba(128,128,128,.3));border-top:6px solid var(--tc);border-radius:20px;padding:28px;transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.2,.9,.2,1.15)}
-.tm.on .tm-box{transform:none}
+#tm.tm.on .tm-box{transform:none}
 .tm-x{position:absolute;right:14px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line,rgba(128,128,128,.3));background:transparent;color:inherit;font-size:22px;cursor:pointer}
 .tm-k{font:800 italic 13px "Tomorrow",var(--hf);text-transform:uppercase;letter-spacing:.08em;color:var(--tc)}
 .tm-box h3{margin:4px 0 2px;font-size:30px}.tm-amt{font:800 34px "Tomorrow",var(--hf);color:var(--tc)}
@@ -948,10 +948,10 @@ let mdfs=16;try{mdfs=+localStorage.getItem('mdfs')||16}catch(_){}
 function MDFS(d){const bx=d.querySelector('.md-box');bx.style.setProperty('--mdfs',mdfs+'px');d.querySelector('.md-fs').onclick=e=>{const b=e.target.closest('[data-fs]');if(!b)return;mdfs=+b.dataset.fs;try{localStorage.setItem('mdfs',mdfs)}catch(_){}bx.style.setProperty('--mdfs',mdfs+'px');d.querySelectorAll('.md-fs button').forEach(x=>x.classList.toggle('on',x===b))}}
 function openMem(i){const m=MEMBERS[i];const d=document.createElement('div');d.id='md';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
  d.innerHTML=`<div class="md-box"><button class="rd-x" aria-label="${tr('Close')}">✕</button><div class="md-media">${m.video?`<video src="${m.video}" autoplay muted loop playsinline></video><span class="tag">${tr('At work')}</span>`:`<img src="assets/team/${m.id}.webp" alt="${m.name}">`}</div><div class="md-txt"><div class="kicker">${tr('Team 839A')}</div><h3>${m.name}</h3><div class="role">${tr(m.roles)}</div><div class="gr">${tr(m.info)}</div><div class="md-fs" role="group" aria-label="${tr('Text size')}">${[[16,"A"],[19,"A+"],[22,"A++"]].map(([z,l])=>`<button data-fs="${z}" aria-label="${tr('Text size')} ${l}" class="${mdfs==z?"on":""}">${l}</button>`).join("")}</div>${m.prev?`<div class="pt"><h4>${tr('Previous Teams and Achievements')}</h4>${m.prev.map(p=>`<div class="tm">${p.t}<small>${tr(p.s)}</small></div>${learnedOn(m.name,p.t)?`<p class="lrn"><b>${tr('What I learned')}:</b> ${learnedOn(m.name,p.t)}</p>`:""}${p.a.length?`<ul>${p.a.map(x=>`<li>${x.map(tr).join(' – ')}</li>`).join("")}</ul>`:""}`).join("")}</div>`:""}${roleHTML(m.name)}<h4 class="st">${tr('My Story')}</h4>${((STORY_TX[m.id]||{})[LANG]||m.story).map(x=>`<p>${x}</p>`).join('')}</div></div>`;
- document.body.appendChild(d);const close=()=>d.remove();d.querySelector('.rd-x').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});d.querySelector('.rd-x').focus();MDFS(d)}
+ document.body.appendChild(d);document.documentElement.style.overflow='hidden';const close=()=>{d.remove();document.documentElement.style.overflow=''};d.querySelector('.rd-x').onclick=close;d.addEventListener('click',e=>{if(e.target===d)close()});d.querySelector('.rd-x').focus();MDFS(d)}
 t4.addEventListener('click',e=>{const c=e.target.closest('.mem');if(c)openMem(+c.dataset.m)});
 t4.addEventListener('keydown',e=>{const c=e.target.closest('.mem');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openMem(+c.dataset.m)}});
-addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('md')?.remove();document.getElementById('lb')?.remove()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('md')){document.getElementById('md').remove();document.documentElement.style.overflow=''}document.getElementById('lb')?.remove()}});
 document.querySelectorAll('.gal img,.spics img').forEach(im=>im.onclick=()=>{const l=document.createElement('div');l.id='lb';l.innerHTML=`<img src="${im.src}" alt="${im.alt}"><button class="lbx" aria-label="${tr('Close')}">✕</button>`;l.onclick=()=>l.remove();document.body.appendChild(l)});
 
 // ===== media =====

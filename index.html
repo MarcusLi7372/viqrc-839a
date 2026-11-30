@@ -353,6 +353,24 @@ section[data-view]:not(.hero):not(#reveal){padding-top:104px}
 .rk em{display:block;font-style:normal;font-size:12px;opacity:.7;margin-top:4px}
 
 .cform{display:grid;gap:14px;max-width:720px}
+.qf{max-width:640px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;gap:0}
+.qf-top{margin-bottom:22px}.qf-k{font:700 italic 12px var(--hf);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.qf-k b{color:var(--red)}
+.qf-bar{height:6px;border-radius:6px;background:var(--line);margin-top:10px;overflow:hidden}.qf-bar i{display:block;height:100%;width:33%;background:var(--red);border-radius:6px;transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.qf-step{display:none;gap:14px}.qf-step.on{display:grid;animation:qfIn .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes qfIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.qf-h{font-size:clamp(24px,4vw,32px);margin:0 0 6px}
+.qf-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:600px){.qf-opts{grid-template-columns:1fr}}
+.qf-o{display:grid;gap:6px;text-align:left;padding:18px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;transition:border-color .2s,transform .2s}
+.qf-o b{font:800 italic 18px var(--hf)}.qf-o small{color:var(--muted);font-size:13px}
+.qf-o:hover,.qf-o.sel{border-color:var(--red);transform:translateY(-2px)}.qf-o.sel{background:rgba(225,6,0,.06)}
+.qf-nav{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.qf .qf-back{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.qf-err{color:var(--red);font-weight:600;margin:12px 0 0}
+.qf-done{text-align:center;display:grid;gap:14px;justify-items:center;animation:qfIn .4s}.qf-done[hidden]{display:none}
+.qf-dots{display:flex;gap:6px}.qf-dots i{width:10px;height:10px;border-radius:50%;background:#22c55e}
+.qf-check svg{width:96px;height:96px}.qf-check circle{fill:none;stroke:#22c55e;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151;animation:qfD .6s .1s forwards}.qf-check path{fill:none;stroke:#22c55e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:qfD .4s .6s forwards}
+@keyframes qfD{to{stroke-dashoffset:0}}
+
 .cform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.cform .row{grid-template-columns:1fr}}
 .cform label{display:grid;gap:6px;font:700 italic 12px var(--hf);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .cform input,.cform select,.cform textarea{font:16px var(--bf);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
@@ -726,12 +744,32 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <div class="wrap">
   <div class="sec-h"><div><div class="kicker" data-i="ct_k">Sponsors, partners &amp; questions</div><h2 data-i="ct_h">Contact Us</h2></div></div>
   <p class="lead" data-i="ct_p">Interested in sponsoring 839A or have a question? Send us a message and we'll get back to you.</p>
-  <form class="cform" id="cform">
-   <div class="row"><label><span data-i="ct_name">Your name</span><input name="name" required autocomplete="name"></label><label><span data-i="ct_org">Organization (optional)</span><input name="organization" autocomplete="organization"></label></div>
-   <div class="row"><label><span data-i="ct_email">Email</span><input name="email" type="email" required autocomplete="email"></label><label><span data-i="ct_topic">Topic</span><select name="topic" id="ctopic"><option value="Sponsorship" data-i="ct_t1">Sponsorship</option><option value="Partnership / event" data-i="ct_t2">Partnership / event</option><option value="General question" data-i="ct_t3">General question</option></select></label></div>
-   <label><span data-i="ct_msg">Message</span><textarea name="message" required></textarea></label>
+  <form class="cform qf" id="cform" novalidate>
+   <div class="qf-top"><div class="qf-k"><span class="qf-tr">One question at a time</span> · <b id="qfN">Step 1 of 3</b></div><div class="qf-bar"><i id="qfBar"></i></div></div>
+   <div class="qf-step on" data-s="1">
+    <h3 class="qf-h tx">What can we help with?</h3>
+    <div class="qf-opts" role="group">
+     <button type="button" class="qf-o" data-v="Sponsorship"><b class="tx">Sponsor 839A</b><small class="tx">Support our season</small></button>
+     <button type="button" class="qf-o" data-v="Partnership / event"><b class="tx">Partner or event</b><small class="tx">Invite us or team up</small></button>
+     <button type="button" class="qf-o" data-v="General question"><b class="tx">Ask a question</b><small class="tx">Anything else</small></button>
+    </div>
+    <select name="topic" id="ctopic" hidden><option value="Sponsorship">Sponsorship</option><option value="Partnership / event">Partnership / event</option><option value="General question">General question</option></select>
+   </div>
+   <div class="qf-step" data-s="2">
+    <h3 class="qf-h tx">What's on your mind?</h3>
+    <textarea name="message" required placeholder="A sentence or two is plenty."></textarea>
+    <div class="qf-nav"><button type="button" class="btn qf-back tx">Back</button><button type="button" class="btn btn-go qf-next tx">Next</button></div>
+   </div>
+   <div class="qf-step" data-s="3">
+    <h3 class="qf-h tx">Where should we reply?</h3>
+    <input name="name" required autocomplete="name" placeholder="Your name">
+    <input name="email" type="email" required autocomplete="email" placeholder="Email">
+    <input name="organization" autocomplete="organization" placeholder="Organization (optional)">
+    <div class="qf-nav"><button type="button" class="btn qf-back tx">Back</button><button class="btn btn-go" type="submit" id="csend" data-i="ct_send">Send message</button></div>
+   </div>
+   <div class="qf-done" id="qfDone" hidden><div class="qf-dots"><i></i><i></i><i></i></div><h3 class="tx">Done. We'll reply by email soon.</h3><div class="qf-check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div><button type="button" class="btn qf-again tx">Send another</button></div>
+   <p class="qf-err" id="qfErr" hidden></p>
    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-   <div><button class="btn" type="submit" id="csend" data-i="ct_send">Send message</button></div>
    <div id="cstatus" hidden></div>
   </form>
   <div class="mail"><div style="flex:1;min-width:220px"><div class="kicker" data-i="ct_or">Or email us directly</div><code id="em2">ctr.839A@gmail.com</code></div><button class="btn" type="button" id="cp2" data-i="ct_copy">Copy email</button></div>
@@ -979,11 +1017,24 @@ fetch('assets/data/rank.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{con
  const t=new Date(d.updated.replace('Z',':00Z'));onLang(()=>$('rkAsof').textContent='· '+t.toLocaleString(loc(),{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}).catch(()=>{});
 
 // ===== contact =====
-document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){const sel=document.getElementById('ctopic');if(sel)sel.value=a.dataset.topic}});
+
+{const f=document.getElementById('cform'),sel=document.getElementById('ctopic'),bar=document.getElementById('qfBar'),N=document.getElementById('qfN'),err=document.getElementById('qfErr');let st=1;
+ const txs=()=>f.querySelectorAll('.tx').forEach(el=>{el.dataset.en=el.dataset.en||el.textContent;el.textContent=tr(el.dataset.en)});onLang(txs);
+ f.querySelectorAll('[placeholder]').forEach(el=>{el.dataset.ph=el.placeholder});onLang(()=>f.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=tr(el.dataset.ph)));
+ window.qfGo=n=>{st=n;f.querySelectorAll('.qf-step').forEach(x=>x.classList.toggle('on',+x.dataset.s===n));bar.style.width=(n/3*100)+'%';N.textContent=tr('Step')+' '+n+' '+tr('of')+' 3';err.hidden=true;const fi=f.querySelector('.qf-step.on textarea,.qf-step.on input');if(fi&&n>1)setTimeout(()=>fi.focus({preventScroll:true}),50)};
+ const pick=v=>{sel.value=v;f.querySelectorAll('.qf-o').forEach(o=>o.classList.toggle('sel',o.dataset.v===v))};window.qfPick=pick;
+ f.querySelectorAll('.qf-o').forEach(o=>o.onclick=()=>{pick(o.dataset.v);setTimeout(()=>qfGo(2),180)});
+ f.querySelectorAll('.qf-back').forEach(b=>b.onclick=()=>qfGo(st-1));
+ f.querySelector('.qf-next').onclick=()=>{if(!f.message.value.trim()){err.textContent=tr('Write a quick message first.');err.hidden=false;return}qfGo(3)};
+ f.message.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))f.querySelector('.qf-next').click()});
+ f.querySelector('.qf-again').onclick=()=>{document.getElementById('qfDone').hidden=true;f.querySelector('.qf-top').hidden=false;f.querySelectorAll('.qf-o').forEach(o=>o.classList.remove('sel'));qfGo(1)};
+ window.qfDone=()=>{f.querySelectorAll('.qf-step').forEach(x=>x.classList.remove('on'));f.querySelector('.qf-top').hidden=true;document.getElementById('qfDone').hidden=false};
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a){qfPick(a.dataset.topic);qfGo(2)}});
 document.getElementById('cform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,st=document.getElementById('cstatus'),b=document.getElementById('csend');
- if(f._honey.value)return;b.disabled=true;b.textContent=tr('Sending…');const fd=Object.fromEntries(new FormData(f));delete fd._honey;fd._subject='839A website: '+fd.topic+' from '+fd.name;fd._template='table';
+ if(f._honey.value)return;if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){const er=document.getElementById('qfErr');er.textContent=tr('Add your name and a valid email.');er.hidden=false;return}b.disabled=true;b.textContent=tr('Sending…');const fd=Object.fromEntries(new FormData(f));delete fd._honey;fd._subject='839A website: '+fd.topic+' from '+fd.name;fd._template='table';
  try{const ac=new AbortController();setTimeout(()=>ac.abort(),12000);const r=await fetch('https://formsubmit.co/ajax/ctr.839a@gmail.com',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(fd)});const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.success==='false'||j.success===false)throw 0;st.className='cmsg ok';st.textContent=tr("Thanks! Your message was sent. We'll reply by email soon.");f.reset()}
+  if(!r.ok||j.success==='false'||j.success===false)throw 0;f.reset();qfDone()}
  catch(_){const body='From: '+fd.name+(fd.organization?' ('+fd.organization+')':'')+'\nEmail: '+fd.email+'\nTopic: '+fd.topic+'\n\n'+fd.message;
   location.href='mailto:ctr.839A@gmail.com?subject='+encodeURIComponent(fd._subject)+'&body='+encodeURIComponent(body);
   st.className='cmsg ok';st.textContent=tr('We opened your email app with your message filled in. Just press Send. If nothing opened, email ctr.839A@gmail.com.')}

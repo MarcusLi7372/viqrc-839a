@@ -147,6 +147,7 @@ select.tbtn{appearance:none;padding-right:10px}
 .plinth:after{content:"";position:absolute;top:22px;left:6%;right:6%;bottom:0;background:linear-gradient(180deg,#1c1c20,#0d0d0f);border-left:2px solid #2a2a30;border-right:2px solid #2a2a30;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);z-index:-1}
 [data-theme=light] .plinth:before{background:radial-gradient(ellipse at center,#fff,#dcdce1)}
 [data-theme=light] .plinth:after{background:linear-gradient(180deg,#ececf0,#d4d4da);border-color:#cfcfd5}
+.rd-kick{font:700 italic 13px var(--hf);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .plinth .letter{position:relative;z-index:1;font:800 italic 46px var(--hf);color:var(--red);margin-top:4px;line-height:1}
 .plinth .nm{position:relative;z-index:1;font:700 italic 15px var(--hf);letter-spacing:.08em;text-transform:uppercase;color:#eee;margin-top:30px}
 [data-theme=light] .plinth .nm{color:#222}
@@ -426,7 +427,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .pod{flex:0 0 min(70vw,270px)}
 .pod .rb{height:200px;margin-bottom:-22px}
 .pod .rb img{max-height:195px;max-width:240px}
-.plinth{height:112px}.plinth .nm{font-size:13px;margin-top:26px}.plinth .letter{font-size:38px}
+.plinth{height:112px}.plinth .nm{font-size:13px;margin-top:26px}.rd-kick{font:700 italic 13px var(--hf);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.plinth .letter{font-size:38px}
 .hof .pw{padding:10px 12px 12px;margin-top:10px}.hof .pw-r{font-size:12px;padding:2px 0;grid-template-columns:100px 1fr 24px}.hof .pw-h{font-size:11px;margin-bottom:6px}
 .hof{padding-bottom:100px}
 .rd-box .pod .rb{height:330px;margin-bottom:-30px}
@@ -770,12 +772,12 @@ function roleHTML(n){const r=(TWD.roles||{})[n];if(!r||(!r.owns.length&&!tw(r.de
  return `<div class="pt"><h4>Role card</h4>${r.owns.length?`<div class="owns">${r.owns.map(o=>`<span>${o}</span>`).join('')}</div>`:''}${tw(r.decision)?`<p style="margin:10px 0 0"><b>A decision I'm proud of:</b> ${r.decision}</p>`:''}</div>`}
 const learnedOn=(n,t)=>tw(((TWD.journey||{})[n]||{})[t]);
 const ROBOTS=[
- {k:'A',name:'Prototype A',img:'assets/robots/a.webp',seq:'a',built:'June 2026',focus:'Lift · Intake',pw:[3,2,5,5,1,5],about:'Our first robot of the season, built to score on the highest goal.'},
- {k:'B',name:'Prototype B',img:'assets/robots/b.webp',seq:'b',built:'Summer 2026',focus:'Outtake · Intake',pw:[3,3,3.5,3.5,3,4],about:'A lower, faster design aimed at the L3 goal.'},
- {k:'C',name:'Prototype C',img:'assets/robots/c.webp',seq:'c',built:'Summer 2026',focus:'Outtake',pw:[3,3,1.5,1.5,5,3],about:'Version 2 of Prototype B, with a tensioner added.'},
- {k:'D',name:'Prototype D',img:'assets/robots/d.webp',seq:'d',built:'August 2026',focus:'Outtake · Intake',pw:[2.5,2.5,4,1.5,3,2],about:'Our first hybrid that can score on both L3 and L4, using a conveyor.'},
- {k:'E',name:'Prototype E',img:'assets/robots/e.webp',seq:'e',built:'Fall 2026',focus:'Revealed',pw:[4,5,4,4,5,3],about:'Our fall 2026 robot, now out in the open.'},
- {k:'F',name:'Prototype F',img:'assets/robots/f.webp',secret:true,built:'Winter 2026',focus:'Classified',pw:[0,0,0,0,0,0],about:'Our current robot. It is not out to the public yet, so it stays under wraps until the reveal.'}];
+ {k:'A',name:'Prototype A',nick:'Crane',img:'assets/robots/a.webp',seq:'a',built:'June 2026',focus:'Lift · Intake',pw:[3,2,5,5,1,5],about:'Our first robot of the season, built to score on the highest goal.'},
+ {k:'B',name:'Prototype B',nick:'Rebound',img:'assets/robots/b.webp',seq:'b',built:'Summer 2026',focus:'Outtake · Intake',pw:[3,3,3.5,3.5,3,4],about:'A lower, faster design aimed at the L3 goal.'},
+ {k:'C',name:'Prototype C',nick:'Bounceback',img:'assets/robots/c.webp',seq:'c',built:'Summer 2026',focus:'Outtake',pw:[3,3,1.5,1.5,5,3],about:'Version 2 of Prototype B, with a tensioner added.'},
+ {k:'D',name:'Prototype D',nick:'Stinger',img:'assets/robots/d.webp',seq:'d',built:'August 2026',focus:'Outtake · Intake',pw:[2.5,2.5,4,1.5,3,2],about:'Our first hybrid that can score on both L3 and L4, using a conveyor.'},
+ {k:'E',name:'Prototype E',nick:'Apex',img:'assets/robots/e.webp',seq:'e',built:'Fall 2026',focus:'Revealed',pw:[4,5,4,4,5,3],about:'Our fall 2026 robot, now out in the open.'},
+ {k:'F',name:'Prototype F',nick:'Phantom',img:'assets/robots/f.webp',secret:true,built:'Winter 2026',focus:'Classified',pw:[0,0,0,0,0,0],about:'Our current robot. It is not out to the public yet, so it stays under wraps until the reveal.'}];
 const J=[[0,"p",1787420125,0],[1,"v",1787420175,8],[2,"v",1787420702,8],[111,"p",1787420900,0],[112,"p",1787420960,0],[113,"p",1787421020,0],[3,"p",1787433793,0],[4,"p",1787433801,0],[13,"p",1790215240,0],[18,"v",1791573926,5],[22,"p",1792201973,0],[23,"p",1792276638,0],[24,"p",1792289166,0],[28,"p",1793571295,0],[29,"p",1793571373,0],[30,"p",1793572942,0],[31,"p",1793573367,0],[32,"p",1793573368,0],[33,"p",1793573372,0],[34,"p",1793573373,0],[35,"p",1793573374,0],[36,"p",1793573376,0],[45,"p",1794934800,0],[46,"p",1794935400,0],[52,"p",1794939000,0],[53,"p",1794939600,0],[54,"p",1794940200,0],[55,"p",1794940800,0],[56,"p",1794941400,0],[57,"p",1794942000,0],[59,"p",1794943200,0],[61,"p",1794944400,0],[62,"p",1794945000,0],[63,"p",1794945600,0],[64,"p",1794946200,0],[65,"p",1794946800,0],[66,"p",1794947400,0],[40,"v",1795042081,8.0],[41,"p",1795278720,0],[43,"v",1795288045,8.0],[108,"p",1795410060,0],[110,"p",1795410200,0],[114,"p",1795701600,0],[115,"p",1795701660,0],[116,"v",1795312993,17.6],[117,"v",1795313131,20],[118,"v",1795313191,9.6],[119,"v",1795313249,20],[120,"v",1795313304,20],[121,"v",1795313360,10.9],[122,"v",1795313451,13.8],[123,"v",1795313482,20],[124,"v",1795313558,20],[125,"v",1795313694,20],[126,"v",1795313763,20],[127,"p",1795313793,0],[128,"p",1795313821,0],[129,"p",1795313829,0],[130,"v",1795313907,3.2],[131,"v",1795313940,7.4],[132,"p",1795904400,0],[133,"p",1795904460,0],[134,"p",1795904520,0],[135,"p",1795904580,0]];
 // ===== i18n =====
 const T={
@@ -809,15 +811,15 @@ const hdr=document.getElementById('hdr');
 // ===== reveal =====
 if(REVEAL_YOUTUBE_ID){document.getElementById('revealBox').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+REVEAL_YOUTUBE_ID+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="'+tr('Robot reveal')+'"></iframe>'}
 // ===== hall of fame =====
-const hof=document.getElementById('hof'),rn=r=>tr('Prototype')+' '+r.k;
+const hof=document.getElementById('hof'),rn=r=>r.nick+' ('+tr('Prototype')+' '+r.k+')';
 const TAPE=`<div class="ctape" aria-label="Classified"><div class="tp t1">${'CAUTION ▲ CLASSIFIED ▲ DO NOT CROSS ▲ '.repeat(5)}</div><div class="tp t2">${'CAUTION ▲ CLASSIFIED ▲ DO NOT CROSS ▲ '.repeat(5)}</div></div>`;
 const pwHTML=r=>!r.pw?`<div class="pw"><div class="pw-h">${tr('Power stats')}<small>${tr('coming soon')}</small></div></div>`:r.secret?`<div class="pw pw-x"><div class="pw-h">${tr('Power stats')}<small>${tr('Classified')}</small></div>${PW.map(l=>`<div class="pw-r"><span>${tr(l)}</span><div class="pw-red"></div><em>?</em></div>`).join('')}${TAPE}</div>`:`<div class="pw"><div class="pw-h">${tr('Power stats')}<small>${tr('out of 5')}</small></div>${PW.map((l,i)=>{const v=r.pw[i];return `<div class="pw-r"><span>${tr(l)}</span><div class="pw-b" aria-hidden="true">${[0,1,2,3,4].map(n=>`<i><b style="width:${Math.max(0,Math.min(1,v-n))*100}%;animation-delay:${(.15+i*.07+n*.07).toFixed(2)}s"></b></i>`).join('')}</div><em>${v.toLocaleString(loc())}</em></div>`}).join('')}</div>`;
-onLang(()=>hof.innerHTML=ROBOTS.map((r,i)=>`<div class="pod" tabindex="0" role="button" data-r="${i}" aria-label="${rn(r)}, ${tr('details')}"><div class="rb${r.secret?' isx':''}"><img src="${r.img}" alt="${rn(r)}" class="${r.sil?'sil':''}" loading="lazy">${r.secret?TAPE:''}</div><div class="plinth"><div class="nm">${tr('Prototype')}</div><div class="letter">${r.k}</div></div>${pwHTML(r)}</div>`).join(''));
+onLang(()=>hof.innerHTML=ROBOTS.map((r,i)=>`<div class="pod" tabindex="0" role="button" data-r="${i}" aria-label="${rn(r)}, ${tr('details')}"><div class="rb${r.secret?' isx':''}"><img src="${r.img}" alt="${rn(r)}" class="${r.sil?'sil':''}" loading="lazy">${r.secret?TAPE:''}</div><div class="plinth"><div class="nm">${r.nick}</div><div class="letter">${r.k}</div></div>${pwHTML(r)}</div>`).join(''));
 
 // robot detail
-function podHTML(r){return `<div class="pod"><div class="rb spin">${r.model?`<model-viewer src="${r.model}" alt="${tr('3D model of')} ${rn(r)}" camera-controls auto-rotate shadow-intensity="1" style="width:100%;height:250px;background:transparent"></model-viewer>`:`<img src="${r.img}" alt="${rn(r)}" class="${r.sil?'sil':''}" draggable="false">`}</div><div class="plinth"><div class="nm">${tr('Prototype')}</div><div class="letter">${r.k}</div></div></div>`}
+function podHTML(r){return `<div class="pod"><div class="rb spin">${r.model?`<model-viewer src="${r.model}" alt="${tr('3D model of')} ${rn(r)}" camera-controls auto-rotate shadow-intensity="1" style="width:100%;height:250px;background:transparent"></model-viewer>`:`<img src="${r.img}" alt="${rn(r)}" class="${r.sil?'sil':''}" draggable="false">`}</div><div class="plinth"><div class="nm">${r.nick}</div><div class="letter">${r.k}</div></div></div>`}
 function openRobot(i){i=(i+ROBOTS.length)%ROBOTS.length;const r=ROBOTS[i];let d=document.getElementById('rd');if(!d){d=document.createElement('div');d.id='rd';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)closeRobot()})}
- d.innerHTML=`<div class="rd-box"><button class="rd-x" aria-label="${tr('Close')}">✕</button>${podHTML(r)}<div class="rd-info"><h3>${tr('Prototype')} <b>${r.k}</b></h3><dl><dt>${tr('Version')}</dt><dd>${r.k} · ${i+1} ${tr('of')} ${ROBOTS.length}</dd><dt>${tr('Built')}</dt><dd>${tr(r.built)}</dd><dt>${tr('Focus')}</dt><dd>${tr(r.focus)}</dd></dl><p>${tr(r.about)}${r.sil?' '+tr('Photo coming soon.'):''}</p>${pwHTML(r)}${mediaHTML(r)}<div class="rd-nav"><button class="arrow" data-m="-1" aria-label="${tr('Previous robot')}">‹</button><button class="arrow" data-m="1" aria-label="${tr('Next robot')}">›</button></div></div></div>`;
+ d.innerHTML=`<div class="rd-box"><button class="rd-x" aria-label="${tr('Close')}">✕</button>${podHTML(r)}<div class="rd-info"><div class="rd-kick">${tr('Prototype')} ${r.k}</div><h3>${r.nick}</h3><dl><dt>${tr('Version')}</dt><dd>${r.k} · ${i+1} ${tr('of')} ${ROBOTS.length}</dd><dt>${tr('Built')}</dt><dd>${tr(r.built)}</dd><dt>${tr('Focus')}</dt><dd>${tr(r.focus)}</dd></dl><p>${tr(r.about)}${r.sil?' '+tr('Photo coming soon.'):''}</p>${pwHTML(r)}${mediaHTML(r)}<div class="rd-nav"><button class="arrow" data-m="-1" aria-label="${tr('Previous robot')}">‹</button><button class="arrow" data-m="1" aria-label="${tr('Next robot')}">›</button></div></div></div>`;
  d.querySelector('.rd-x').onclick=closeRobot;spin3d(d,r);d.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>openRobot(i+ +b.dataset.m));d.dataset.i=i;d.querySelector('.rd-x').focus()}
 
 function mediaHTML(r){const m=r.media;if(!m)return'';return `<div class="rmedia">${m.video?`<h4>${tr('Walk-around')}</h4><video src="${m.video}" poster="${m.poster||''}" controls muted playsinline loop preload="none"></video>`:''}${m.photos?`<h4>${tr('Building it')}</h4><div class="rphotos">${m.photos.map(x=>`<img src="${x}" alt="${tr('The team working on')} ${rn(r)}" loading="lazy">`).join('')}</div>`:''}</div>`}
@@ -854,7 +856,7 @@ document.getElementById('hn').onclick=()=>hof.scrollBy({left:step(),behavior:'sm
 // ===== hero intro =====
 const hero=document.querySelector('.hero'),hv=document.getElementById('hv'),lineup=document.getElementById('lineup');
 lineup.innerHTML=ROBOTS.map(r=>`<div class="bot${r.secret?' isx':''}"><img src="${r.img}" class="${r.sil?'sil':''}" alt="">${r.secret?TAPE:''}<small></small></div>`).join('');
-onLang(()=>[...lineup.children].forEach((b,i)=>{const n=rn(ROBOTS[i]);b.querySelector('img').alt=n;b.querySelector('small').textContent=n}));
+onLang(()=>[...lineup.children].forEach((b,i)=>{const n=rn(ROBOTS[i]);b.querySelector('img').alt=n;b.querySelector('small').textContent=ROBOTS[i].nick}));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function intro(){hero.classList.add('intro');const sp=[...document.querySelectorAll('#big span')];sp.forEach((s,i)=>s.style.animationDelay=(1.3+i*.3+(i===3?.12:0))+'s');
  const CORN=[['-70vw','-70vh','-25deg'],['70vw','-70vh','25deg'],['0','90vh','0deg'],['-70vw','70vh','25deg'],['70vw','70vh','-25deg']];
@@ -878,7 +880,7 @@ let idx=0,pos=0,rate=1,dir=1,playing=false,vid=null,last=0,started=false;
 const pad=n=>String(n).padStart(2,'0');
 function jrRender(keep){const s=SEQ[idx];if(!keep){jm.innerHTML='';vid=null}
  const d=jcap.querySelector('.d'),sub=jcap.querySelector('.s');
- if(s.card){const r=ROBOTS.find(x=>x.k===s.card);if(!keep){jm.innerHTML=`<div class="card"><div class="k">${t('built')}</div><img src="${r.img}" class="${r.sil?'sil':''}" alt="${rn(r)}"><div class="t">${tr('Prototype')} <b>${r.k}</b></div></div>`;jbg.style.backgroundImage='none'}d.textContent='';sub.textContent=r.sil?t('soon'):''}
+ if(s.card){const r=ROBOTS.find(x=>x.k===s.card);if(!keep){jm.innerHTML=`<div class="card"><div class="k">${t('built')}</div><img src="${r.img}" class="${r.sil?'sil':''}" alt="${rn(r)}"><div class="t">${r.nick} <b>${r.k}</b></div></div>`;jbg.style.backgroundImage='none'}d.textContent='';sub.textContent=r.sil?t('soon'):''}
  else{const src='assets/journey/'+pad(s.n);const dt=new Date(s.ts*1000);
   d.textContent=dt.toLocaleDateString(loc(),{month:'long',day:'numeric',timeZone:'America/Toronto'});sub.textContent=dt.toLocaleDateString(loc(),{weekday:'long',year:'numeric',timeZone:'America/Toronto'});
   if(!keep){if(s.ty==='p'){jm.innerHTML=`<img class="kb fade" style="--d:${s.d}s" src="${src}.webp" alt="${tr('Team 839A season photo')}, ${d.textContent}">`;jbg.style.backgroundImage=`url(${src}.webp)`}
@@ -991,7 +993,7 @@ document.getElementById('cp2').onclick=async e=>{try{await navigator.clipboard.w
 {const d=document.getElementById('donateBtn');if(d){if(GOFUNDME_URL){d.href=GOFUNDME_URL}else{d.removeAttribute('target');d.href='#contact';d.dataset.topic='General question';d.title=tr('GoFundMe coming soon')}}}
 // ===== CAD =====
 const CADS=[
- {name:'CAD of Prototype A',sub:'Level 4 lift',img:'assets/cad/a.webp'},{name:'CAD of Prototype B',sub:'Outtake',img:'assets/cad/b.webp'},{name:'CAD of Prototype C',sub:'Outtake',img:'assets/cad/c.webp'},{name:'CAD of Prototype D',sub:'Hybrid',img:'assets/cad/d.webp'},{name:'CAD of Prototype E',sub:'Full robot',img:'assets/cad/e.webp'}]; // older robots only, never the current one
+ {name:'CAD of Crane (Prototype A)',sub:'Level 4 lift',img:'assets/cad/a.webp'},{name:'CAD of Rebound (Prototype B)',sub:'Outtake',img:'assets/cad/b.webp'},{name:'CAD of Bounceback (Prototype C)',sub:'Outtake',img:'assets/cad/c.webp'},{name:'CAD of Stinger (Prototype D)',sub:'Hybrid',img:'assets/cad/d.webp'},{name:'CAD of Apex (Prototype E)',sub:'Full robot',img:'assets/cad/e.webp'}]; // older robots only, never the current one
 onLang(()=>{const L=CADS.filter(c=>c.img);document.getElementById('cad').hidden=!L.length})||onLang(()=>document.getElementById('cadGrid')&&(document.getElementById('cadGrid').innerHTML=CADS.filter(c=>c.img).map(c=>`<div class="cad">${c.img?`<img src="${c.img}" alt="${tr(c.name)}" loading="lazy">`:`<div class="ph0">${t('soon')}</div>`}<div class="c"><h3>${tr(c.name)}</h3>${c.sub?`<span>${tr(c.sub)}</span>`:''}</div></div>`).join('')));
 // ===== tabs / views =====
 const VIEWS=['home','team','robots','design','season','media','community','sponsors','donate','timer','shop','contact'];

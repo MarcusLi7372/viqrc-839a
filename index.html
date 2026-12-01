@@ -515,6 +515,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .safety>p{margin:0 0 16px;color:var(--muted);max-width:70ch}
 .sf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:900px){.sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sf-grid{grid-template-columns:1fr}}
 .sf-grid div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:14px}.sf-grid b{font:800 italic 17px var(--hf)}.sf-grid p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+.sf-sub{margin:22px 0 10px;font:800 italic 18px var(--hf)}
+.sf-feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:900px){.sf-feat{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sf-feat{grid-template-columns:1fr}}
+.sf-feat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.sf-feat svg{width:30px;height:30px;color:#16a34a;display:block;margin-bottom:8px}
+.sf-feat b{font:800 italic 17px var(--hf)}.sf-feat p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -583,6 +587,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div><b>Calibration</b><p>Parts can move without warning while we stand close to the robot before a match.</p></div>
     <div><b>Resets</b><p>Fingers could get pinched by moving parts or the ratchet when we unjam the robot.</p></div>
     <div><b>Matches</b><p>The robot moves fast and works right next to the loader's hands at the loading station.</p></div>
+   </div>
+   <h4 class="sf-sub">What we added to make it safer</h4>
+   <div class="sf-feat">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 12l3-3"/></svg><b>De-energize knob</b><p>A manual release that safely lets the stored energy out of the slingshot before anyone works on it.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Lock-out shaft</b><p>A shaft stop that keeps the slingshot from moving unexpectedly during maintenance.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><b>Maintenance procedure</b><p>Before any work, the battery is disconnected and the brain is turned off.</p></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg><b>Emergency stop</b><p>A driver button that instantly stops automated actions and hands control back to the driver.</p></div>
    </div>
   </div>
   </div>

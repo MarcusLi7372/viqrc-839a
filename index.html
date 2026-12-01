@@ -509,6 +509,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .free-txt h3{margin:0;font:800 italic clamp(24px,3vw,32px) var(--hf)}
 .free-txt p{margin:0;color:var(--muted)}
 .free-txt ul{margin:0;padding-left:18px;color:var(--muted)}.free-txt .btn{justify-self:start}
+.safety{margin-top:28px;padding:clamp(18px,3vw,28px);border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,#f5b400 10%,var(--card)),var(--card) 55%);position:relative;overflow:hidden}
+.safety::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,#f5b400 0 14px,#111 14px 28px)}
+.sf-head{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.sf-head svg{width:44px;height:44px;flex-shrink:0;color:var(--red)}.sf-head h3{margin:0;font:800 italic clamp(22px,3vw,30px) var(--hf)}
+.safety>p{margin:0 0 16px;color:var(--muted);max-width:70ch}
+.sf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:900px){.sf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sf-grid{grid-template-columns:1fr}}
+.sf-grid div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:14px;padding:14px}.sf-grid b{font:800 italic 17px var(--hf)}.sf-grid p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -569,6 +575,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <p class="lead">Before we build, we model it. Here are the CADs of our prototypes. Our current robot stays under wraps until the reveal.</p>
   <p class="blur-note"><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg>Robot photos and CADs are blurred on purpose. We keep the details of our designs private during the competition season.</p>
   <div class="grid" id="cadGrid"></div>
+  <div class="safety">
+   <div class="sf-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><div class="kicker">Bixby A3 Safety Award</div><h3>We design with safety in mind</h3></div></div>
+   <p>Our robot uses a slingshot that stores energy, so we looked at every time a person is close to it and asked what could go wrong. We used the A3 risk assessment to rate each risk and plan changes to make it safer.</p>
+   <div class="sf-grid">
+    <div><b>Maintenance</b><p>A slingshot that is still charged could launch while someone is working on the robot.</p></div>
+    <div><b>Calibration</b><p>Parts can move without warning while we stand close to the robot before a match.</p></div>
+    <div><b>Resets</b><p>Fingers could get pinched by moving parts or the ratchet when we unjam the robot.</p></div>
+    <div><b>Matches</b><p>The robot moves fast and works right next to the loader's hands at the loading station.</p></div>
+   </div>
+  </div>
   </div>
  </div>
 </section>

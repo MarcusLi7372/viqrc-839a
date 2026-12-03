@@ -952,7 +952,7 @@ const _sp={};function spriteFor(k){if(!_sp[k]){const x=new Image();x.decoding='a
 function spin3d(d,r){const box=d.querySelector('.rd-box .spin');if(!box)return;if(r.secret){box.classList.add('isx');box.insertAdjacentHTML('beforeend',TAPE);return}if(!r.seq&&!r.model)return;(box.parentElement.querySelector('.plinth')||box).insertAdjacentHTML('afterend','<div class="hint3d">'+tr('Drag to spin')+'</div>');
  if(r.model){if(!window._mv){window._mv=1;const sc=document.createElement('script');sc.type='module';sc.src='https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';document.head.appendChild(sc)}return}
  if(r.seq){const im=box.querySelector('img');const N=96,C=12,R=8,sp=spriteFor(r.seq);
-  const cv=document.createElement('canvas');cv.className='seqimg'+(r.seq==='d'||r.seq==='a'?' lift':'');cv.setAttribute('role','img');cv.setAttribute('aria-label',rn(r));
+  const cv=document.createElement('canvas');cv.className='seqimg'+(r.seq==='d'||(r.seq==='a'&&!r.spin)?' lift':'');cv.setAttribute('role','img');cv.setAttribute('aria-label',rn(r));
   let ready=false,fw=0,fh=0;const ctx=cv.getContext('2d');
   const go=()=>{fw=sp.naturalWidth/C;fh=sp.naturalHeight/R;cv.width=fw;cv.height=fh;if(!ready){ready=true;im.replaceWith(cv)}};
   if(sp.complete&&sp.naturalWidth)go();else sp.addEventListener('load',go,{once:true});

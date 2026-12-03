@@ -198,9 +198,11 @@ select.tbtn{appearance:none;padding-right:10px}
 .card img{max-height:42%;max-width:64%;object-fit:contain;filter:drop-shadow(0 20px 30px rgba(225,6,0,.4));animation:cardin .9s cubic-bezier(.2,1.2,.3,1)}
 .card img.sil{filter:brightness(0) drop-shadow(0 0 2px rgba(255,255,255,.6))}
 /* extra robot blur (+0.5px): hero video, intro lineup, hall of fame + detail, journey cards, CADs */
-.hero video,.hero .poster,.bot,.pod .rb,.cad img{filter:blur(1.5px)}
+.hero video,.hero .poster,.bot,.pod .rb,.cad img{filter:blur(2.25px)}
 .pod .rb.xb{filter:blur(3px)}
-.card img{filter:drop-shadow(0 20px 30px rgba(225,6,0,.4)) blur(1.5px)}.card img.sil{filter:brightness(0) drop-shadow(0 0 2px rgba(255,255,255,.6)) blur(1.5px)}
+.card img{filter:drop-shadow(0 20px 30px rgba(225,6,0,.4)) blur(2.25px)}.card img.sil{filter:brightness(0) drop-shadow(0 0 2px rgba(255,255,255,.6)) blur(2.25px)}
+/* robot A (Crane) keeps its current blur */
+.bot.ka,.cad img.ka{filter:blur(1.5px)}.card img.ka{filter:drop-shadow(0 20px 30px rgba(225,6,0,.4)) blur(1.5px)}
 @keyframes cardin{from{transform:translateX(60%);opacity:0}}
 .card .t{font:800 italic clamp(24px,4vw,44px) var(--hf);text-transform:uppercase;text-align:center}
 .card .t b{color:var(--red)}
@@ -981,7 +983,7 @@ document.getElementById('hp').onclick=()=>hof.scrollBy({left:-step(),behavior:'s
 document.getElementById('hn').onclick=()=>hof.scrollBy({left:step(),behavior:'smooth'});
 // ===== hero intro =====
 const hero=document.querySelector('.hero'),hv=document.getElementById('hv'),lineup=document.getElementById('lineup');
-lineup.innerHTML=ROBOTS.map(r=>`<div class="bot${r.secret?' isx':''}"><img src="${r.img}" class="${r.sil?'sil':''}" alt="">${r.secret?TAPE:''}<small></small></div>`).join('');
+lineup.innerHTML=ROBOTS.map(r=>`<div class="bot${r.secret?' isx':''}${r.k==='A'?' ka':''}"><img src="${r.img}" class="${r.sil?'sil':''}" alt="">${r.secret?TAPE:''}<small></small></div>`).join('');
 onLang(()=>[...lineup.children].forEach((b,i)=>{const n=rn(ROBOTS[i]);b.querySelector('img').alt=n;b.querySelector('small').textContent=ROBOTS[i].nick}));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function intro(){hero.classList.add('intro');const sp=[...document.querySelectorAll('#big span')];sp.forEach((s,i)=>s.style.animationDelay=(1.3+i*.3+(i===3?.12:0))+'s');
@@ -1006,7 +1008,7 @@ let idx=0,pos=0,rate=1,dir=1,playing=false,vid=null,last=0,started=false;
 const pad=n=>String(n).padStart(2,'0');
 function jrRender(keep){const s=SEQ[idx];if(!keep){jm.innerHTML='';vid=null}
  const d=jcap.querySelector('.d'),sub=jcap.querySelector('.s');
- if(s.card){const r=ROBOTS.find(x=>x.k===s.card);if(!keep){jm.innerHTML=`<div class="card"><div class="k">${t('built')}</div><img src="${r.img}" class="${r.sil?'sil':''}" alt="${rn(r)}"><div class="t">${r.nick} <b>${r.k}</b></div></div>`;jbg.style.backgroundImage='none'}d.textContent='';sub.textContent=r.sil?t('soon'):''}
+ if(s.card){const r=ROBOTS.find(x=>x.k===s.card);if(!keep){jm.innerHTML=`<div class="card"><div class="k">${t('built')}</div><img src="${r.img}" class="${r.sil?'sil':''}${r.k==='A'?' ka':''}" alt="${rn(r)}"><div class="t">${r.nick} <b>${r.k}</b></div></div>`;jbg.style.backgroundImage='none'}d.textContent='';sub.textContent=r.sil?t('soon'):''}
  else{const src='assets/journey/'+pad(s.n);const dt=new Date(s.ts*1000);
   d.textContent=dt.toLocaleDateString(loc(),{month:'long',day:'numeric',timeZone:'America/Toronto'});sub.textContent=dt.toLocaleDateString(loc(),{weekday:'long',year:'numeric',timeZone:'America/Toronto'});
   if(!keep){if(s.ty==='p'){jm.innerHTML=`<img class="kb fade" style="--d:${s.d}s" src="${src}.webp" alt="${tr('Team 839A season photo')}, ${d.textContent}">`;jbg.style.backgroundImage=`url(${src}.webp)`}
@@ -1132,8 +1134,8 @@ document.getElementById('cp2').onclick=async e=>{try{await navigator.clipboard.w
 {const d=document.getElementById('donateBtn');if(d){if(GOFUNDME_URL){d.href=GOFUNDME_URL}else{d.removeAttribute('target');d.href='#contact';d.dataset.topic='General question';d.title=tr('GoFundMe coming soon')}}}
 // ===== CAD =====
 const CADS=[
- {name:'CAD of Crane (Prototype A)',sub:'Level 4 lift',img:'assets/cad/a.webp'},{name:'CAD of Rebound (Prototype B)',sub:'Outtake',img:'assets/cad/b.webp'},{name:'CAD of Bounceback (Prototype C)',sub:'Outtake',img:'assets/cad/c.webp'},{name:'CAD of Stinger (Prototype D)',sub:'Hybrid',img:'assets/cad/d.webp'},{name:'CAD of Apex (Prototype E)',sub:'Full robot',img:'assets/cad/e.webp'}]; // older robots only, never the current one
-onLang(()=>{const L=CADS.filter(c=>c.img);document.getElementById('cad').hidden=!L.length})||onLang(()=>document.getElementById('cadGrid')&&(document.getElementById('cadGrid').innerHTML=CADS.filter(c=>c.img).map(c=>`<div class="cad">${c.img?`<img src="${c.img}" alt="${tr(c.name)}" loading="lazy">`:`<div class="ph0">${t('soon')}</div>`}<div class="c"><h3>${tr(c.name)}</h3>${c.sub?`<span>${tr(c.sub)}</span>`:''}</div></div>`).join('')));
+ {name:'CAD of Crane (Prototype A)',ka:true,sub:'Level 4 lift',img:'assets/cad/a.webp'},{name:'CAD of Rebound (Prototype B)',sub:'Outtake',img:'assets/cad/b.webp'},{name:'CAD of Bounceback (Prototype C)',sub:'Outtake',img:'assets/cad/c.webp'},{name:'CAD of Stinger (Prototype D)',sub:'Hybrid',img:'assets/cad/d.webp'},{name:'CAD of Apex (Prototype E)',sub:'Full robot',img:'assets/cad/e.webp'}]; // older robots only, never the current one
+onLang(()=>{const L=CADS.filter(c=>c.img);document.getElementById('cad').hidden=!L.length})||onLang(()=>document.getElementById('cadGrid')&&(document.getElementById('cadGrid').innerHTML=CADS.filter(c=>c.img).map(c=>`<div class="cad">${c.img?`<img src="${c.img}"${c.ka?' class="ka"':''} alt="${tr(c.name)}" loading="lazy">`:`<div class="ph0">${t('soon')}</div>`}<div class="c"><h3>${tr(c.name)}</h3>${c.sub?`<span>${tr(c.sub)}</span>`:''}</div></div>`).join('')));
 // ===== tabs / views =====
 const VIEWS=['home','team','robots','design','season','media','community','sponsors','donate','timer','shop','contact'];
 function show(v){if(v==='robots'&&!window._spPre){window._spPre=1;setTimeout(()=>ROBOTS.forEach(r=>r.seq&&spriteFor(r.seq)),300)}v={journey:'season',cad:'design'}[v]||v;if(!VIEWS.includes(v))v='home';document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);document.querySelectorAll('[data-view]').forEach(e=>{e.classList.remove('vin');if(!e.hidden){void e.offsetWidth;e.classList.add('vin')}});setTimeout(revealScan,30);

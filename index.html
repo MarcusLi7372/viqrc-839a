@@ -544,6 +544,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .sf-org:hover{border-color:var(--red)}
 .sf-org-l{flex-shrink:0;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:#111;color:#f5b400;font:900 18px var(--hf)}
 .sf-org b{display:block;font-size:15px}.sf-org small{color:var(--muted);font-size:13px}.sf-org svg{width:18px;height:18px;flex-shrink:0;margin-left:auto;color:var(--red)}
+.hero-lamp{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(circle 240px at var(--lx,50%) var(--ly,50%),transparent 0,transparent 55%,rgba(0,0,0,.55) 100%)}
+.hero.lamp-on .hero-lamp{opacity:1}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -564,6 +566,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <section class="hero" id="top" data-view="home">
  <img class="poster" src="assets/hero.jpg?v=3" alt="Team 839A robots competing on a VEX IQ field">
  <video id="hv" src="assets/hero.mp4?v=3" muted playsinline preload="auto" poster="assets/hero.jpg?v=3"></video>
+ <div class="hero-lamp" aria-hidden="true"></div>
  <div class="hero-copy wrap"><h1>Caution Tape <b>Alpha</b></h1><p data-i="hero_sub">VEX IQ Team 839A · Markham, Ontario</p></div>
  <div class="swallow"></div>
  <div class="stage"><div class="big" id="big"><span data-c="8">8</span><span data-c="3">3</span><span data-c="9">9</span><span class="a" data-c="A">A</span><i class="scan"></i></div><div class="lineup" id="lineup"></div></div>
@@ -1244,5 +1247,11 @@ function draw(){if(!data||shown)return;shown=true;const raised=(+data.raised||0)
 const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){draw();if(shown)io.disconnect()}},{threshold:.35});io.observe(box);
 fetch('assets/data/donations.json?'+Math.floor(Date.now()/6e5)).then(r=>r.json()).then(j=>{data=j;const r=box.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&box.offsetParent)draw()}).catch(()=>{box.hidden=true});
 })();</script>
+<script>
+/* Flashlight: on desktop the hero dims and a soft spotlight follows the cursor */
+(()=>{const h=document.querySelector('.hero');if(!h||!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let raf=0,x=0,y=0;
+ h.addEventListener('pointermove',e=>{const r=h.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(!raf)raf=requestAnimationFrame(()=>{h.style.setProperty('--lx',x+'px');h.style.setProperty('--ly',y+'px');raf=0});h.classList.add('lamp-on')});
+ h.addEventListener('pointerleave',()=>h.classList.remove('lamp-on'));})();
+</script>
 </body>
 </html>

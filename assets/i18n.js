@@ -1,6 +1,15 @@
 // Translations keyed by the exact English text on the page: "English": ["French", "Simplified Chinese", "Traditional Chinese"].
 // If you change English text in index.html, update its key here too, or it will show in English.
 const TX={
+// Bixby 2026
+"Excellence ×2 · Teamwork Champion ×2 · Skills Champion · Design · Safety · Teamwork 3rd":["Excellence ×2 · Champions, travail d'équipe ×2 · Champions, habiletés · Conception · Sécurité · 3e place, travail d'équipe","卓越奖 ×2 · 团队合作赛冠军 ×2 · 技能赛冠军 · 设计奖 · 安全奖 · 团队合作赛季军","卓越獎 ×2 · 團隊合作賽冠軍 ×2 · 技能賽冠軍 · 設計獎 · 安全獎 · 團隊合作賽季軍"],
+"Signature Event · Bixby, OK · Dec 2026":["Événement Signature · Bixby, OK · déc. 2026","标志性赛事 · 俄克拉何马州 Bixby · 2026年12月","標誌性賽事 · 奧克拉荷馬州 Bixby · 2026年12月"],
+"Excellence Award (Middle School)":["Prix d'excellence (école intermédiaire)","卓越奖（初中组）","卓越獎（初中組）"],
+"A3 Safety Award":["Prix de sécurité A3","A3 安全奖","A3 安全獎"],
+"A3 Safety Award · Bixby 2026":["Prix de sécurité A3 · Bixby 2026","A3 安全奖 · Bixby 2026","A3 安全獎 · Bixby 2026"],
+"Signature Event · Bixby, OK · Excellence Award, Teamwork Champion, A3 Safety Award":["Événement Signature · Bixby, OK · Prix d'excellence, Champions, travail d'équipe, Prix de sécurité A3","标志性赛事 · 俄克拉何马州 Bixby · 卓越奖、团队合作赛冠军、A3 安全奖","標誌性賽事 · 奧克拉荷馬州 Bixby · 卓越獎、團隊合作賽冠軍、A3 安全獎"],
+"DEC 4":["DÉC 4","12月 4","12月 4"],
+"Dec 2026":["Déc. 2026","2026年12月","2026年12月"],
 // tabs, buttons, labels
 "Design":["Conception","设计","設計"],
 "Volunteer":["Bénévolat","志愿服务","志願服務"],

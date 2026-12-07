@@ -2,6 +2,11 @@
 // If you change English text in index.html, update its key here too, or it will show in English.
 const TX={
 // Bixby 2026
+"From drawing to robot":["Du dessin au robot","从图纸到机器人","從圖紙到機器人"],
+"We draw it. Then we build it.":["On le dessine. Puis on le construit.","我们先画出来，再把它造出来。","我們先畫出來，再把它造出來。"],
+"Move your cursor or finger over the blueprint of Apex to wipe it away and see the robot we built from it.":["Passez le curseur ou le doigt sur le plan d'Apex pour l'effacer et voir le robot que nous en avons tiré.","把光标或手指移到 Apex 的蓝图上，擦掉它，看看我们按图纸造出的机器人。","把游標或手指移到 Apex 的藍圖上，擦掉它，看看我們按圖紙造出的機器人。"],
+"Wipe the blueprint":["Effacez le plan","擦掉蓝图","擦掉藍圖"],
+"Apex, our fall 2026 robot":["Apex, notre robot de l'automne 2026","Apex，我们 2026 年秋季的机器人","Apex，我們 2026 年秋季的機器人"],
 "Drag or swipe to spin":["Glissez pour faire tourner","拖动或滑动来旋转","拖動或滑動來旋轉"],
 "Move through the dots. Tap to change the word.":["Passez dans les points. Touchez pour changer le mot.","在点阵中移动，点一下换个词。","在點陣中移動，點一下換個詞。"],
 "Robot Hall of Fame":["Temple de la renommée des robots","机器人名人堂","機器人名人堂"],

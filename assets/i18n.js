@@ -2,6 +2,8 @@
 // If you change English text in index.html, update its key here too, or it will show in English.
 const TX={
 // Bixby 2026
+"Drag or swipe to spin":["Glissez pour faire tourner","拖动或滑动来旋转","拖動或滑動來旋轉"],
+"Move through the dots. Tap to change the word.":["Passez dans les points. Touchez pour changer le mot.","在点阵中移动，点一下换个词。","在點陣中移動，點一下換個詞。"],
 "Robot Hall of Fame":["Temple de la renommée des robots","机器人名人堂","機器人名人堂"],
 "Excellence ×2 · Teamwork Champion ×2 · Skills Champion · Design · Safety · Teamwork 3rd":["Excellence ×2 · Champions, travail d'équipe ×2 · Champions, habiletés · Conception · Sécurité · 3e place, travail d'équipe","卓越奖 ×2 · 团队合作赛冠军 ×2 · 技能赛冠军 · 设计奖 · 安全奖 · 团队合作赛季军","卓越獎 ×2 · 團隊合作賽冠軍 ×2 · 技能賽冠軍 · 設計獎 · 安全獎 · 團隊合作賽季軍"],
 "Signature Event · Bixby, OK · Dec 2026":["Événement Signature · Bixby, OK · déc. 2026","标志性赛事 · 俄克拉何马州 Bixby · 2026年12月","標誌性賽事 · 奧克拉荷馬州 Bixby · 2026年12月"],

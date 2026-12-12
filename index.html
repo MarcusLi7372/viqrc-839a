@@ -215,6 +215,7 @@ select.tbtn{appearance:none;padding-right:10px}
 .box h3{font-size:22px;margin-bottom:6px}
 .box .ev{color:var(--muted);font-size:14px;margin-bottom:16px}
 .spics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}.spics img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#000;border-radius:10px;cursor:zoom-in}
+.awph{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-auto-rows:92px;gap:8px;margin-top:16px}.awph button{padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--line)}.awph button:first-child{grid-row:span 2}.awph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.awph button:hover img{transform:scale(1.05)}
 .aw{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-weight:600}
 .aw:before{content:"";width:10px;height:10px;transform:skewX(-14deg);background:var(--red);flex:none}
 .ev-row{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
@@ -694,7 +695,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <p class="note"><span data-i="rk_upd">Updates automatically from the official VEX world skills standings.</span> <span id="rkAsof"></span></p>
  </div>
   <div class="grid">
-   <div class="box"><h3>Bixby's FrostByte Frenzy</h3><div class="ev">Signature Event · Bixby, OK · Dec 2026</div><div class="aw">Excellence Award (Middle School)</div><div class="aw">Teamwork Champion</div><div class="aw">A3 Safety Award</div></div>
+   <div class="box"><h3>Bixby's FrostByte Frenzy</h3><div class="ev">Signature Event · Bixby, OK · Dec 2026</div>
+    <div class="spics"><img src="assets/journey/153.webp" alt="839A holding the Excellence Award and Teamwork Champion banners at Bixby" loading="lazy"><img src="assets/journey/157.webp" alt="839A's Excellence Award and Teamwork Champion banners" loading="lazy"><img src="assets/journey/155.webp" alt="839A with the Bixby award banners" loading="lazy"></div><div class="aw">Excellence Award (Middle School)</div><div class="aw">Teamwork Champion</div><div class="aw">A3 Safety Award</div></div>
    <div class="box"><h3>Show Me Gateway</h3><div class="ev" data-i="ev_smg">Signature Event · St. Charles, MO · Nov 2026</div>
     <div class="spics"><img src="assets/journey/63.webp" alt="839A receiving the Excellence Award at Show Me Gateway" loading="lazy"><img src="assets/journey/65.webp" alt="839A with the Excellence Award banner" loading="lazy"><img src="assets/journey/110.webp" alt="839A's Excellence Award banner and trophies under the Gateway Arch" loading="lazy"></div>
     <div class="aw" data-i="aw_exc">Excellence Award (Middle School)</div><div class="aw" data-i="aw_tw3">Teamwork 3rd Place</div></div>
@@ -1139,7 +1141,7 @@ let mf='all';
 function renderMedia(){document.getElementById('mchips').innerHTML=[['all','All']].concat(MG.map(g=>[g.id,g.title])).map(([id,l])=>`<button class="chip ${mf===id?'on':''}" data-f="${id}">${tr(l)}</button>`).join('');
  document.getElementById('mgroups').innerHTML=MG.filter(g=>mf==='all'||g.id===mf).map(g=>`<div class="mgroup"><h3>${tr(g.title)}</h3><div class="where">${tr(g.where)} · ${g.items.length} ${tr('items')}</div><div class="mgrid">${g.items.map(it=>`<button data-t="${it.t}" data-src="${it.src}" aria-label="${tr(g.title)} ${tr(it.t==='v'?'video':'photo')}"><img src="${it.th||it.src}" alt="${tr(g.title)}, ${tr(g.where)}" loading="lazy">${it.t==='v'?'<span class="pl">▶</span>':''}</button>`).join('')}</div></div>`).join('')}
 document.getElementById('mchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b){mf=b.dataset.f;renderMedia()}});
-document.getElementById('mgroups').addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;const l=document.createElement('div');l.id='lb';l.setAttribute('role','dialog');l.setAttribute('aria-modal','true');l.innerHTML=(b.dataset.t==='v'?`<video src="${b.dataset.src}" controls autoplay playsinline></video>`:`<img src="${b.dataset.src}" alt="">`)+'<button class="lbx" aria-label="'+tr('Close')+'">✕</button>';l.addEventListener('click',ev=>{if(ev.target===l||ev.target.closest('.lbx'))l.remove()});document.body.appendChild(l)});
+[document.getElementById('mgroups'),...document.querySelectorAll('.awph')].forEach(el=>el.addEventListener('click',e=>{const b=e.target.closest('button[data-src]');if(!b)return;const l=document.createElement('div');l.id='lb';l.setAttribute('role','dialog');l.setAttribute('aria-modal','true');l.innerHTML=(b.dataset.t==='v'?`<video src="${b.dataset.src}" controls autoplay playsinline></video>`:`<img src="${b.dataset.src}" alt="">`)+'<button class="lbx" aria-label="'+tr('Close')+'">✕</button>';l.addEventListener('click',ev=>{if(ev.target===l||ev.target.closest('.lbx'))l.remove()});document.body.appendChild(l)}));
 onLang(renderMedia);
 
 // ===== live ranking =====

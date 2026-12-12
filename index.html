@@ -676,42 +676,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <p class="lead">Before we build, we model it. Here are the CADs of our prototypes. Our current robot stays under wraps until the reveal.</p>
   <p class="blur-note"><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg>Robot photos and CADs are blurred on purpose. We keep the details of our designs private during the competition season.</p>
   <div class="grid" id="cadGrid"></div>
-  <div class="safety">
-   <div class="sf-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><div class="kicker">A3 Safety Award · Bixby 2026</div><h3>We design with safety in mind</h3></div></div>
-   <p>Our robot uses a slingshot that stores energy, so we looked at every time a person is close to it and asked what could go wrong. We used the A3 risk assessment to rate each risk and plan changes to make it safer.</p>
-   <a class="sf-org" href="https://www.automate.org" target="_blank" rel="noopener"><span class="sf-org-l">A3</span><span><b>A3: Association for Advancing Automation</b><small>The robotics and automation association behind the safety standards and risk assessment we used.</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
-   <div class="sf-rows">
-    <article class="sf-row" style="--d:0.0s">
-     <div class="sf-op"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h4>Maintenance</h4></div>
-     <div class="sf-risk"><small>The risk</small><p>A slingshot that is still charged could launch while someone is working on the robot.</p></div>
-     <div class="sf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-     <div class="sf-fix"><small>How we fixed it</small><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>De-energize knob</b><em>lets the stored energy out first</em></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Lock-out shaft</b><em>stops the slingshot from moving</em></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Maintenance procedure</b><em>battery out and brain off before any work</em></span></li></ul></div>
-     <div class="sf-lvl" aria-label="Risk level before and after"><span class="lv low"><i>Before</i>Low<em>S1 E2</em></span><span class="lv neg"><i>After</i>Negligible<em>S1 E0</em></span></div>
-    </article>
-    <article class="sf-row" style="--d:0.08s">
-     <div class="sf-op"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><h4>Calibration</h4></div>
-     <div class="sf-risk"><small>The risk</small><p>Parts can move without warning while we stand close to the robot before a match.</p></div>
-     <div class="sf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-     <div class="sf-fix"><small>How we fixed it</small><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Automatic calibration</b><em>the robot calibrates itself, so nobody is near the moving parts</em></span></li></ul></div>
-     <div class="sf-lvl" aria-label="Risk level before and after"><span class="lv low"><i>Before</i>Low<em>S1 E2</em></span><span class="lv neg"><i>After</i>Negligible<em>S1 E0</em></span></div>
-    </article>
-    <article class="sf-row" style="--d:0.16s">
-     <div class="sf-op"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></span><h4>Resets</h4></div>
-     <div class="sf-risk"><small>The risk</small><p>Fingers could get pinched by moving parts or the ratchet when we unjam the robot.</p></div>
-     <div class="sf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-     <div class="sf-fix"><small>How we fixed it</small><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>De-energize knob</b><em>removes the stored energy before we reset it</em></span></li></ul></div>
-     <div class="sf-lvl" aria-label="Risk level before and after"><span class="lv low"><i>Before</i>Low<em>S1 E2</em></span><span class="lv low"><i>After</i>Low<em>S1 E1 A1</em></span></div>
-    </article>
-    <article class="sf-row" style="--d:0.24s">
-     <div class="sf-op"><span class="sf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><h4>Matches</h4></div>
-     <div class="sf-risk"><small>The risk</small><p>The robot moves fast and works right next to the loader's hands at the loading station.</p></div>
-     <div class="sf-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-     <div class="sf-fix"><small>How we fixed it</small><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Emergency stop</b><em>a driver button that instantly stops automated actions</em></span></li></ul></div>
-     <div class="sf-lvl" aria-label="Risk level before and after"><span class="lv low"><i>Before</i>Low<em>S1 E2</em></span><span class="lv neg"><i>After</i>Negligible<em>S1 E1 A1</em></span></div>
-    </article>
-   </div>
-   <p class="sf-key">Risk levels come from the A3 risk assessment: S is how severe an injury could be, E is how often someone is exposed, and A is how easy it is to avoid.</p>
-  </div>
   </div>
  </div>
 </section>

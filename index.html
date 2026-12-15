@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+<script>/* ?plain = same page with motion off, for before/after recordings */if(/[?&]plain\b/.test(location.search)){document.documentElement.classList.add('plain');var __mm=window.matchMedia.bind(window);window.matchMedia=function(q){if(/prefers-reduced-motion\s*:\s*reduce/.test(q))return{matches:true,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}};return __mm(q)}}</script><style>html.plain *,html.plain *::before,html.plain *::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}</style>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>839A Caution Tape Alpha</title>
@@ -626,8 +628,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){.lg,.lg>a,.lg>button{transition:none!important}.lg.lg-small{scale:1}}
 .tabs{--lg-a1:.10;--lg-a2:.03;--lg-edge:.2;--lg-tint:linear-gradient(135deg,rgba(240,40,40,.95),rgba(180,6,0,.95));--lg-glow:rgba(225,6,0,.6)}
 [data-theme=light] .tabs{--lg-a1:.62;--lg-a2:.34;--lg-edge:.85}
-.tabs a.on{background:transparent!important;color:#fff!important}
-.tabs .tnav{background:transparent!important}
+.tabs.lg a.on{background:transparent!important;color:#fff!important}
+.tabs.lg .tnav{background:transparent!important}
 @media(max-width:899px){
  .spfab.inhdr,.dbub.inhdr{position:static!important;width:36px;height:36px;padding:0!important;justify-content:center;border-radius:50%;gap:0;flex:none}
  .spfab.inhdr span,.dbub.inhdr span{display:none}
@@ -1541,9 +1543,9 @@ window.LeanText=function(root,o){o=o||{};root=root||document.body;if(root.__lt)r
 (function(){window.LiquidGlass=function(nav,o){if(!nav||nav.__lg)return;nav.__lg=1;o=o||{};
  if(!document.getElementById('lgf')){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('width','0');s.setAttribute('height','0');s.setAttribute('aria-hidden','true');s.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
   s.innerHTML='<filter id="lgf" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="n" stdDeviation="1.5" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter>';document.body.appendChild(s)}
- var ua=navigator.userAgent;if(/Chrome|Chromium|Edg\//.test(ua)&&!/Firefox|OPR|SamsungBrowser/.test(ua)&&!/iPhone|iPad|Android/.test(ua))nav.classList.add('lg-refract');
- nav.classList.add('lg');
- var ind=o.ind||nav.querySelector('.lg-bub');if(!ind){ind=document.createElement('span');ind.setAttribute('aria-hidden','true');nav.insertBefore(ind,nav.firstChild)}ind.classList.add('lg-bub');
+ var ua=navigator.userAgent;if(!document.documentElement.classList.contains('plain')&&/Chrome|Chromium|Edg\//.test(ua)&&!/Firefox|OPR|SamsungBrowser/.test(ua)&&!/iPhone|iPad|Android/.test(ua))nav.classList.add('lg-refract');
+ if(!document.documentElement.classList.contains('plain'))nav.classList.add('lg');
+ var ind=o.ind||nav.querySelector('.lg-bub');if(!ind){ind=document.createElement('span');ind.setAttribute('aria-hidden','true');nav.insertBefore(ind,nav.firstChild)}if(!document.documentElement.classList.contains('plain'))ind.classList.add('lg-bub');
  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,x=0,w=0,vx=0,vw=0,tx=0,tw=0,raf=0,shown=false;
  function target(){var a=nav.querySelector(o.active);if(!a||!a.offsetWidth){ind.style.opacity='0';shown=false;return}tx=a.offsetLeft;tw=a.offsetWidth;ind.style.opacity='1';if(!shown||RM){x=tx;w=tw;vx=vw=0;shown=true}kick()}
  function kick(){if(!raf)raf=requestAnimationFrame(step)}

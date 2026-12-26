@@ -3,7 +3,9 @@
 Public site for VEX IQ team 839A. Static HTML, CSS and JS: no framework, no build step. Vercel deploys `main`.
 
 ## Files
-- Pages: `index.html`, `about.html`, `season.html`, `community.html`, `sponsors.html`. Shared styles: `style.css`.
+- `index.html` is the whole live site, with its CSS and JS inside. It is large, so search for the part you need.
+- `about.html`, `season.html`, `community.html` and `sponsors.html` only redirect to it.
+- `style.css` and `admin.js` are leftovers that no page loads.
 - `assets/i18n.js` holds translations, `assets/data/team.js` holds team content.
 - `assets/data/rank*.json` and `donations.json` are written by GitHub Actions (`scripts/*.py`). Don't edit them by hand.
 - `mockups/` and `docs/prd.md` are old planning files, not the live site. The PRD's Astro/Next.js stack was never used.

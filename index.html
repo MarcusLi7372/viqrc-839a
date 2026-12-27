@@ -350,6 +350,7 @@ section[data-view]:not(.hero):not(#reveal){padding-top:104px}
 #lb .lbx:hover{background:var(--red)}
 
 .wq{display:flex;gap:14px;align-items:center;background:linear-gradient(90deg,rgba(225,6,0,.16),transparent);border:1px solid var(--red);border-radius:16px;padding:14px 18px;margin-bottom:14px}.wq-i{font-size:28px}.wq b{display:block;font:800 italic clamp(18px,2.4vw,24px) var(--hf);text-transform:uppercase}.wq span{color:var(--muted);font-size:14px}
+.hl3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 6px}.hl3>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}.hl3 b{display:block;font:800 italic 30px/1 var(--hf);color:var(--red);margin-bottom:6px}.hl3 span{font-size:14px;color:var(--muted)}@media(max-width:700px){.hl3{grid-template-columns:1fr}}
 .ranks{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
 @media(max-width:700px){.ranks{grid-template-columns:1fr 1fr}}
 .rk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;overflow:hidden}
@@ -715,11 +716,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
    <div class="rk"><b><small>#</small><span id="rkCa">2</span></b><span data-i="rk_ca2">In Canada</span><em data-i="rk_sk">Robot Skills</em></div>
    <div class="rk"><b><small>#</small><span id="rkOn">1</span></b><span data-i="rk_on">In Ontario</span><em data-i="rk_sk">Robot Skills</em></div>
    <div class="rk"><b><small>#</small><span id="rkW">11</span></b><span data-i="rk_w">In the world</span><em data-i="rk_sk">Robot Skills</em></div>
-   <div class="rk"><b>8</b><span>Awards this season</span><em>Excellence ×2 · Teamwork Champion ×2 · Skills Champion · Design · Safety · Teamwork 3rd</em></div>
+   <div class="rk"><b>11</b><span>Awards this season</span><em>#2 in the world for most awards · Excellence ×2 · Teamwork Champion ×3 · Design ×2 · Skills ×2 · Safety · Teamwork 3rd</em></div>
   </div>
-  <p class="note"><span data-i="rk_upd">Updates automatically from the official VEX world skills standings.</span> <span id="rkAsof"></span></p>
+  <div class="hl3"><div><b>11</b><span>awards, #2 in the world for most awards this season</span></div><div><b>3×</b><span>qualified for Worlds, the only team to triple qualify</span></div><div><b>1st</b><span>VEX IQ team ever to win the Safety Award</span></div></div>
+  <p class="note"><span data-i="rk_upd">Updates automatically from the official VEX world skills standings.</span> <span id="rkAsof"></span> Award facts as of Dec 27, 2026.</p>
  </div>
   <div class="grid">
+   <div class="box"><h3>CSAA XINFLIX Qualifier</h3><div class="ev">VEX IQ Qualifier · Ontario · Dec 2026</div><div class="aw">Teamwork Champion</div><div class="aw">Design Award</div><div class="aw">Robot Skills Award</div></div>
    <div class="box"><h3>Bixby's FrostByte Frenzy</h3><div class="ev">Signature Event · Bixby, OK · Dec 2026</div>
     <div class="spics"><img src="assets/journey/153.webp" alt="839A holding the Excellence Award and Teamwork Champion banners at Bixby" loading="lazy"><img src="assets/journey/x/t1.webp" alt="839A at its pit booth at Bixby" loading="lazy"><img src="assets/journey/x/a1.webp" alt="839A's Excellence, Safety and Teamwork Champion trophies from Bixby" loading="lazy"></div><div class="aw">Excellence Award (Middle School)</div><div class="aw">Teamwork Champion</div><div class="aw">A3 Safety Award</div></div>
    <div class="box"><h3>Show Me Gateway</h3><div class="ev" data-i="ev_smg">Signature Event · St. Charles, MO · Nov 2026</div>
@@ -754,13 +757,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <div class="wrap">
   <div class="sec-h"><div><div class="kicker" data-i="ev_k">Where to find us</div><h2 data-i="ev_h2">Our Events</h2></div></div>
   <h3 class="evh" data-i="ev_up">Upcoming</h3>
-  <div class="ev-row"><div class="ev-date" data-date="2026-11-28"></div><div><h3 data-i="lg2">League Round 2</h3><p data-i="lg_p">Caution Tape Level Up League · Markham, ON</p></div></div>
   
   <div class="ev-row"><div class="ev-date" data-date="2027-01-02"></div><div><h3 data-i="lg3">League Round 3</h3><p data-i="lg_p">Caution Tape Level Up League · Markham, ON</p></div></div>
   <div class="ev-row"><div class="ev-date" data-date="2027-01-18"></div><div><h3>Kalahari Classic</h3><p>Middle School Signature Event · Sandusky, Ohio · Jan 18–19</p></div></div>
   <div class="ev-row"><div class="ev-date">MAR<small>2027</small></div><div><h3>Ontario Provincial Championship</h3><p>VIQRC Middle School Provincials · Ontario · Date to be announced</p></div></div>
   <div class="ev-row ev-hi"><div class="ev-date">APR<small>2027</small></div><div><h3 data-i="wc_h">VEX Robotics World Championship</h3><p data-i="wc_p">Las Vegas Convention Center · Las Vegas, Nevada · Qualified ✓</p></div></div>
   <h3 class="evh" data-i="ev_done">Completed</h3>
+  <div class="ev-row"><div class="ev-date">DEC<small>2026</small></div><div><h3>CSAA XINFLIX VEX IQ Robotics Competition</h3><p>Qualifier · Ontario · Teamwork Champion, Design Award, Robot Skills Award</p></div></div>
   <div class="ev-row"><div class="ev-date">DEC 4<small>2026</small></div><div><h3>Bixby's FrostByte Frenzy</h3><p>Signature Event · Bixby, OK · Excellence Award, Teamwork Champion, A3 Safety Award</p></div></div>
   <div class="ev-row"><div class="ev-date">NOV 17<small>– 18 · 2026</small></div><div><h3>Show Me Gateway</h3><p data-i="smg_r">Signature Event · St. Charles, MO · Ranked 3rd · Excellence Award, Teamwork 3rd Place</p></div></div>
   <div class="ev-row"><div class="ev-date">OCT 31<small>2026</small></div><div><h3 data-i="hq">Halloween Qualifier</h3><p data-i="hq_r">Caution Tape Robotics · Markham, ON · Ranked 1st · Teamwork Champion, Robot Skills Champion, Design Award</p></div></div>
@@ -789,15 +792,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 <section id="community" data-view="community">
  <div class="wrap">
-  <div class="sec-h"><div><div class="kicker">Outreach · Summer 2026</div><h2>Volunteering</h2></div></div>
+  <div class="sec-h"><div><div class="kicker">Outreach · 2026</div><h2>Volunteering</h2></div></div>
   <p class="lead">We promote STEM through outreach and share the VEX IQ game with our community. At festivals, camps and competitions, we run robot demos, help younger students learn and introduce families to robotics.</p>
-  <div class="stats"><div><b>200+</b><span>Volunteer hours (all members combined)</span></div><div><b>4</b><span>Events</span></div><div><b>15</b><span>Days volunteered</span></div><div><b>15+</b><span>Families joined a robotics program</span></div></div>
+  <div class="stats"><div><b>121.5</b><span>Volunteer hours (all members combined)</span></div><div><b>7</b><span>Events</span></div><div><b>18</b><span>Days volunteered</span></div><div><b>50+</b><span>Families signed up at our booths</span></div></div>
   <div class="gal"><img src="assets/community/m1.webp" alt="Team 839A outreach at the Markham Village Music Festival, photo 1" loading="lazy"><img src="assets/community/m2.webp" alt="Team 839A outreach at the Markham Village Music Festival, photo 2" loading="lazy"><img src="assets/community/m3.webp" alt="Team 839A outreach at the Markham Village Music Festival, photo 3" loading="lazy"><img src="assets/community/m4.webp" alt="Team 839A outreach at the Markham Village Music Festival, photo 4" loading="lazy"><img src="assets/community/m5.webp" alt="Team 839A outreach at the Markham Village Music Festival, photo 5" loading="lazy"><img src="assets/community/m6.webp" alt="Team 839A outreach at the Markham Village Music Festival, photo 6" loading="lazy"><img src="assets/community/m7.webp" alt="Team 839A outreach at the Markham Village Music Festival, photo 7" loading="lazy"><img src="assets/community/m8.webp" alt="Team 839A outreach at the Markham Village Music Festival, photo 8" loading="lazy"></div>
   <div class="tscroll"><table class="log"><tr><th>Event</th><th>Date</th><th>Hours (combined)</th><th>Who</th><th>Outcome</th></tr>
-   <tr><td>6th Annual BattleBots Competition, STEM Labs Markham</td><td>May 29–31, 2026</td><td>66</td><td>Marcus, Taylor, Curtis</td><td>Inspection, refereeing and scoring for 4 divisions over 3 days</td></tr>
+   <tr><td>6th Annual BattleBots Competition, STEM Labs Markham</td><td>May 29–31, 2026</td><td>66</td><td>Marcus, Taylor, Curtis, Stella</td><td>Inspection, refereeing and scoring for 4 divisions over 3 days</td></tr>
    <tr><td>Markham Village Music Festival</td><td>Jun 19, 2026</td><td>16</td><td>All members</td><td>15+ families signed up for robotics programs</td></tr>
    <tr><td>Newmarket Multicultural &amp; Asian Harmony Festival</td><td>Jun 28, 2026</td><td>4.5</td><td>Marcus</td><td>Robot demos, flyers, several families interested</td></tr>
-   <tr><td>J. Addison School STEM Camp</td><td>Jul 20–24, 2026</td><td>14</td><td>Taylor, Stella</td><td>18 kids learned robotics and STEM; every one finished their build</td></tr>
+   <tr><td>J. Addison School STEM Camp</td><td>Jul 15–24, 2026</td><td>14</td><td>Taylor, Stella</td><td>18 kids learned robotics and STEM; every one finished their build</td></tr>
+   <tr><td>Thanksgiving Family Driving Challenge, Caution Tape Robotics</td><td>Oct 12, 2026</td><td>8</td><td>Taylor, Marcus</td><td>About 30 kids and parents tried robotics and STEM activities</td></tr>
+   <tr><td>Caution Tape VEX V5 Halloween Qualifier, Markham Pan Am Centre</td><td>Oct 31, 2026</td><td>7</td><td>Taylor, Marcus, Curtis</td><td>Field resetting for a weekend that drew over 4,100 students, parents and coaches</td></tr>
+   <tr><td>St. Justin Martyr School Christmas Market</td><td>Nov 27, 2026</td><td>6</td><td>Taylor, Marcus</td><td>Flyers handed out, several families signed up, 20 five-star Google reviews</td></tr>
   </table></div>
   <div class="twsec" id="mtBox" hidden style="margin-top:32px"><h3>Mentoring younger teams</h3><div class="twgrid" id="mtGrid"></div></div>
   <p class="note">Combined hours add up every member's time at each event (event length × members who volunteered).</p>
@@ -807,7 +813,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  <div class="wrap">
   <div class="sec-h"><div><div class="kicker">Support Team 839A</div><h2 data-i="spon_h">Sponsor Us</h2></div></div>
   <div class="sp-hero"><div><h3>Help us get to Worlds.</h3><p>Four students, one robot, a full season of Signature Events. Parts, field elements and travel are what let a team compete at the top. Your support goes straight into the robot and the road.</p><div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" style="background:#fff;color:var(--red)" href="#contact" data-topic="Sponsorship">Become a sponsor</a></div></div>
-   <div class="sp-stats"><div class="sp-top"><b>#1</b><span><strong>First team in Canada to qualify for Worlds 2027</strong>VEX IQ Middle School · Level Up season</span></div><div><b>5</b><span>Worlds appearances between our members*</span></div><div><b>200+</b><span>Community volunteer hours</span></div><div><b>8</b><span>Awards this season</span></div><div><b>4</b><span>Students</span></div></div></div>
+   <div class="sp-stats"><div class="sp-top"><b>#1</b><span><strong>First team in Canada to qualify for Worlds 2027</strong>VEX IQ Middle School · Level Up season</span></div><div><b>5</b><span>Worlds appearances between our members*</span></div><div><b>121.5</b><span>Community volunteer hours</span></div><div><b>11</b><span>Awards this season</span></div><div><b>4</b><span>Students</span></div></div></div>
   <h3 style="font-size:22px;margin:30px 0 14px">What you get</h3>
   <div class="ben">
    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><h4>Logo at every event</h4><p>On our team clothes and pit display, including Signature Events and Worlds.</p></div>
